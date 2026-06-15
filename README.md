@@ -35,8 +35,9 @@ finance_agent_cosmos/
 │  ├─ raw/                          # Alpha Vantage 原始响应，不进入前端构建产物
 │  └─ processed/                    # 前后端运行时读取的清洗后 JSON
 ├─ docs/                            # 中文项目文档
-│  ├─ 开发交接手册.md
-│  └─ data/
+│  ├─ FINANCE_AGENT_COSMOS_V1_HANDOFF.md  # V1 开发交接手册
+│  ├─ FINANCE_AGENT_COSMOS_V1_PLAN.md     # V1 原始开发计划
+│  └─ data/                       # 数据来源与本地数据集说明
 ├─ frontend/                        # Vite React 前端
 │  ├─ src/
 │  │  ├─ components/                # 页面组件
@@ -47,7 +48,6 @@ finance_agent_cosmos/
 │  │  └─ main.tsx                   # 前端入口
 │  ├─ package.json
 │  └─ vite.config.ts
-├─ FINANCE_AGENT_COSMOS_V1_PLAN.md  # V1 原始开发计划
 ├─ .env.example                     # 环境变量模板
 ├─ .gitignore
 └─ README.md
