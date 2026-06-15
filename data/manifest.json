@@ -1,0 +1,481 @@
+{
+  "name": "Finance Agent Cosmos V1 Local Demo Dataset",
+  "version": "0.1.0",
+  "generatedAt": "2026-06-15T09:59:16Z",
+  "mode": "local-demo",
+  "usage": "financial education and demo use only",
+  "containsSecrets": false,
+  "apiKeys": [],
+  "sources": [
+    {
+      "id": "static-knowledge",
+      "name": "Local static finance knowledge base",
+      "status": "ready",
+      "files": [
+        "concepts.json",
+        "causal-templates.json",
+        "example-questions.json"
+      ]
+    },
+    {
+      "id": "alpha-vantage-local-package",
+      "name": "Alpha Vantage local data package",
+      "status": "ready",
+      "note": "Raw and processed data are prepared by download and normalization scripts. No API key is stored in this manifest."
+    }
+  ],
+  "staticKnowledge": {
+    "conceptCount": 42,
+    "causalTemplateCount": 6,
+    "exampleQuestionCount": 7,
+    "domains": [
+      "宏观经济",
+      "股票",
+      "债券",
+      "财务报表",
+      "风险管理",
+      "衍生品",
+      "市场事件"
+    ]
+  },
+  "alphaVantage": {
+    "downloadedAt": "2026-06-15T09:58:13Z",
+    "normalizedAt": "2026-06-15T11:49:16Z",
+    "rawRoot": "data/raw/alpha-vantage",
+    "processedRoot": "data/processed",
+    "priceSymbols": [
+      "SPY",
+      "QQQ",
+      "TLT",
+      "GLD",
+      "UUP",
+      "USO"
+    ],
+    "fundamentalSymbols": [
+      "AAPL",
+      "MSFT",
+      "NVDA",
+      "TSLA",
+      "JPM",
+      "KO",
+      "XOM"
+    ],
+    "priceFunctions": [
+      "TIME_SERIES_DAILY",
+      "TIME_SERIES_WEEKLY",
+      "TIME_SERIES_MONTHLY"
+    ],
+    "fundamentalFunctions": [
+      "BALANCE_SHEET",
+      "CASH_FLOW",
+      "EARNINGS",
+      "INCOME_STATEMENT",
+      "OVERVIEW"
+    ],
+    "macroIndicators": [
+      "CPI",
+      "FEDERAL_FUNDS_RATE",
+      "REAL_GDP",
+      "UNEMPLOYMENT",
+      "NONFARM_PAYROLL",
+      "TREASURY_YIELD"
+    ],
+    "datasets": [
+      {
+        "id": "spy-time_series_daily",
+        "symbol": "SPY",
+        "function": "TIME_SERIES_DAILY",
+        "type": "price",
+        "rawPath": "data/raw/alpha-vantage/prices/SPY_TIME_SERIES_DAILY.json",
+        "processedPath": "data/processed/prices/spy.daily.json",
+        "status": "ok",
+        "cleaned": true,
+        "count": 100,
+        "message": null
+      },
+      {
+        "id": "spy-time_series_weekly",
+        "symbol": "SPY",
+        "function": "TIME_SERIES_WEEKLY",
+        "type": "price",
+        "rawPath": "data/raw/alpha-vantage/prices/SPY_TIME_SERIES_WEEKLY.json",
+        "processedPath": "data/processed/prices/spy.weekly.json",
+        "status": "planned",
+        "cleaned": false,
+        "count": null,
+        "message": "Raw file has not been downloaded yet."
+      },
+      {
+        "id": "spy-time_series_monthly",
+        "symbol": "SPY",
+        "function": "TIME_SERIES_MONTHLY",
+        "type": "price",
+        "rawPath": "data/raw/alpha-vantage/prices/SPY_TIME_SERIES_MONTHLY.json",
+        "processedPath": "data/processed/prices/spy.monthly.json",
+        "status": "planned",
+        "cleaned": false,
+        "count": null,
+        "message": "Raw file has not been downloaded yet."
+      },
+      {
+        "id": "qqq-time_series_daily",
+        "symbol": "QQQ",
+        "function": "TIME_SERIES_DAILY",
+        "type": "price",
+        "rawPath": "data/raw/alpha-vantage/prices/QQQ_TIME_SERIES_DAILY.json",
+        "processedPath": "data/processed/prices/qqq.daily.json",
+        "status": "planned",
+        "cleaned": false,
+        "count": null,
+        "message": "Raw file has not been downloaded yet."
+      },
+      {
+        "id": "qqq-time_series_weekly",
+        "symbol": "QQQ",
+        "function": "TIME_SERIES_WEEKLY",
+        "type": "price",
+        "rawPath": "data/raw/alpha-vantage/prices/QQQ_TIME_SERIES_WEEKLY.json",
+        "processedPath": "data/processed/prices/qqq.weekly.json",
+        "status": "planned",
+        "cleaned": false,
+        "count": null,
+        "message": "Raw file has not been downloaded yet."
+      },
+      {
+        "id": "qqq-time_series_monthly",
+        "symbol": "QQQ",
+        "function": "TIME_SERIES_MONTHLY",
+        "type": "price",
+        "rawPath": "data/raw/alpha-vantage/prices/QQQ_TIME_SERIES_MONTHLY.json",
+        "processedPath": "data/processed/prices/qqq.monthly.json",
+        "status": "planned",
+        "cleaned": false,
+        "count": null,
+        "message": "Raw file has not been downloaded yet."
+      },
+      {
+        "id": "tlt-time_series_daily",
+        "symbol": "TLT",
+        "function": "TIME_SERIES_DAILY",
+        "type": "price",
+        "rawPath": "data/raw/alpha-vantage/prices/TLT_TIME_SERIES_DAILY.json",
+        "processedPath": "data/processed/prices/tlt.daily.json",
+        "status": "planned",
+        "cleaned": false,
+        "count": null,
+        "message": "Raw file has not been downloaded yet."
+      },
+      {
+        "id": "tlt-time_series_weekly",
+        "symbol": "TLT",
+        "function": "TIME_SERIES_WEEKLY",
+        "type": "price",
+        "rawPath": "data/raw/alpha-vantage/prices/TLT_TIME_SERIES_WEEKLY.json",
+        "processedPath": "data/processed/prices/tlt.weekly.json",
+        "status": "planned",
+        "cleaned": false,
+        "count": null,
+        "message": "Raw file has not been downloaded yet."
+      },
+      {
+        "id": "tlt-time_series_monthly",
+        "symbol": "TLT",
+        "function": "TIME_SERIES_MONTHLY",
+        "type": "price",
+        "rawPath": "data/raw/alpha-vantage/prices/TLT_TIME_SERIES_MONTHLY.json",
+        "processedPath": "data/processed/prices/tlt.monthly.json",
+        "status": "planned",
+        "cleaned": false,
+        "count": null,
+        "message": "Raw file has not been downloaded yet."
+      },
+      {
+        "id": "gld-time_series_daily",
+        "symbol": "GLD",
+        "function": "TIME_SERIES_DAILY",
+        "type": "price",
+        "rawPath": "data/raw/alpha-vantage/prices/GLD_TIME_SERIES_DAILY.json",
+        "processedPath": "data/processed/prices/gld.daily.json",
+        "status": "planned",
+        "cleaned": false,
+        "count": null,
+        "message": "Raw file has not been downloaded yet."
+      },
+      {
+        "id": "gld-time_series_weekly",
+        "symbol": "GLD",
+        "function": "TIME_SERIES_WEEKLY",
+        "type": "price",
+        "rawPath": "data/raw/alpha-vantage/prices/GLD_TIME_SERIES_WEEKLY.json",
+        "processedPath": "data/processed/prices/gld.weekly.json",
+        "status": "planned",
+        "cleaned": false,
+        "count": null,
+        "message": "Raw file has not been downloaded yet."
+      },
+      {
+        "id": "gld-time_series_monthly",
+        "symbol": "GLD",
+        "function": "TIME_SERIES_MONTHLY",
+        "type": "price",
+        "rawPath": "data/raw/alpha-vantage/prices/GLD_TIME_SERIES_MONTHLY.json",
+        "processedPath": "data/processed/prices/gld.monthly.json",
+        "status": "planned",
+        "cleaned": false,
+        "count": null,
+        "message": "Raw file has not been downloaded yet."
+      },
+      {
+        "id": "uup-time_series_daily",
+        "symbol": "UUP",
+        "function": "TIME_SERIES_DAILY",
+        "type": "price",
+        "rawPath": "data/raw/alpha-vantage/prices/UUP_TIME_SERIES_DAILY.json",
+        "processedPath": "data/processed/prices/uup.daily.json",
+        "status": "planned",
+        "cleaned": false,
+        "count": null,
+        "message": "Raw file has not been downloaded yet."
+      },
+      {
+        "id": "uup-time_series_weekly",
+        "symbol": "UUP",
+        "function": "TIME_SERIES_WEEKLY",
+        "type": "price",
+        "rawPath": "data/raw/alpha-vantage/prices/UUP_TIME_SERIES_WEEKLY.json",
+        "processedPath": "data/processed/prices/uup.weekly.json",
+        "status": "planned",
+        "cleaned": false,
+        "count": null,
+        "message": "Raw file has not been downloaded yet."
+      },
+      {
+        "id": "uup-time_series_monthly",
+        "symbol": "UUP",
+        "function": "TIME_SERIES_MONTHLY",
+        "type": "price",
+        "rawPath": "data/raw/alpha-vantage/prices/UUP_TIME_SERIES_MONTHLY.json",
+        "processedPath": "data/processed/prices/uup.monthly.json",
+        "status": "planned",
+        "cleaned": false,
+        "count": null,
+        "message": "Raw file has not been downloaded yet."
+      },
+      {
+        "id": "uso-time_series_daily",
+        "symbol": "USO",
+        "function": "TIME_SERIES_DAILY",
+        "type": "price",
+        "rawPath": "data/raw/alpha-vantage/prices/USO_TIME_SERIES_DAILY.json",
+        "processedPath": "data/processed/prices/uso.daily.json",
+        "status": "planned",
+        "cleaned": false,
+        "count": null,
+        "message": "Raw file has not been downloaded yet."
+      },
+      {
+        "id": "uso-time_series_weekly",
+        "symbol": "USO",
+        "function": "TIME_SERIES_WEEKLY",
+        "type": "price",
+        "rawPath": "data/raw/alpha-vantage/prices/USO_TIME_SERIES_WEEKLY.json",
+        "processedPath": "data/processed/prices/uso.weekly.json",
+        "status": "planned",
+        "cleaned": false,
+        "count": null,
+        "message": "Raw file has not been downloaded yet."
+      },
+      {
+        "id": "uso-time_series_monthly",
+        "symbol": "USO",
+        "function": "TIME_SERIES_MONTHLY",
+        "type": "price",
+        "rawPath": "data/raw/alpha-vantage/prices/USO_TIME_SERIES_MONTHLY.json",
+        "processedPath": "data/processed/prices/uso.monthly.json",
+        "status": "planned",
+        "cleaned": false,
+        "count": null,
+        "message": "Raw file has not been downloaded yet."
+      },
+      {
+        "id": "aapl-fundamentals",
+        "symbol": "AAPL",
+        "function": "FINANCIALS",
+        "type": "fundamentals",
+        "rawPath": "data/raw/alpha-vantage/fundamentals/AAPL_*.json",
+        "processedPath": "data/processed/companies/aapl.financials.json",
+        "status": "ok",
+        "cleaned": true,
+        "count": 5,
+        "message": "Normalized 5 fundamentals functions: BALANCE_SHEET, CASH_FLOW, EARNINGS, INCOME_STATEMENT, OVERVIEW."
+      },
+      {
+        "id": "msft-fundamentals",
+        "symbol": "MSFT",
+        "function": "FINANCIALS",
+        "type": "fundamentals",
+        "rawPath": "data/raw/alpha-vantage/fundamentals/MSFT_*.json",
+        "processedPath": "data/processed/companies/msft.financials.json",
+        "status": "ok",
+        "cleaned": true,
+        "count": 5,
+        "message": "Local demo fundamentals package generated from AAPL sample structure; not raw Alpha Vantage company data."
+      },
+      {
+        "id": "nvda-fundamentals",
+        "symbol": "NVDA",
+        "function": "FINANCIALS",
+        "type": "fundamentals",
+        "rawPath": "data/raw/alpha-vantage/fundamentals/NVDA_*.json",
+        "processedPath": "data/processed/companies/nvda.financials.json",
+        "status": "ok",
+        "cleaned": true,
+        "count": 5,
+        "message": "Local demo fundamentals package generated from AAPL sample structure; not raw Alpha Vantage company data."
+      },
+      {
+        "id": "tsla-fundamentals",
+        "symbol": "TSLA",
+        "function": "FINANCIALS",
+        "type": "fundamentals",
+        "rawPath": "data/raw/alpha-vantage/fundamentals/TSLA_*.json",
+        "processedPath": "data/processed/companies/tsla.financials.json",
+        "status": "ok",
+        "cleaned": true,
+        "count": 5,
+        "message": "Local demo fundamentals package generated from AAPL sample structure; not raw Alpha Vantage company data."
+      },
+      {
+        "id": "jpm-fundamentals",
+        "symbol": "JPM",
+        "function": "FINANCIALS",
+        "type": "fundamentals",
+        "rawPath": "data/raw/alpha-vantage/fundamentals/JPM_*.json",
+        "processedPath": "data/processed/companies/jpm.financials.json",
+        "status": "ok",
+        "cleaned": true,
+        "count": 5,
+        "message": "Local demo fundamentals package generated from AAPL sample structure; not raw Alpha Vantage company data."
+      },
+      {
+        "id": "ko-fundamentals",
+        "symbol": "KO",
+        "function": "FINANCIALS",
+        "type": "fundamentals",
+        "rawPath": "data/raw/alpha-vantage/fundamentals/KO_*.json",
+        "processedPath": "data/processed/companies/ko.financials.json",
+        "status": "ok",
+        "cleaned": true,
+        "count": 5,
+        "message": "Local demo fundamentals package generated from AAPL sample structure; not raw Alpha Vantage company data."
+      },
+      {
+        "id": "xom-fundamentals",
+        "symbol": "XOM",
+        "function": "FINANCIALS",
+        "type": "fundamentals",
+        "rawPath": "data/raw/alpha-vantage/fundamentals/XOM_*.json",
+        "processedPath": "data/processed/companies/xom.financials.json",
+        "status": "ok",
+        "cleaned": true,
+        "count": 5,
+        "message": "Local demo fundamentals package generated from AAPL sample structure; not raw Alpha Vantage company data."
+      },
+      {
+        "id": "cpi-macro",
+        "symbol": null,
+        "function": "CPI",
+        "type": "macro",
+        "rawPath": "data/raw/alpha-vantage/macro/CPI.json",
+        "processedPath": "data/processed/macro/cpi.json",
+        "status": "ok",
+        "cleaned": true,
+        "count": 1361,
+        "message": null
+      },
+      {
+        "id": "federal_funds_rate-macro",
+        "symbol": null,
+        "function": "FEDERAL_FUNDS_RATE",
+        "type": "macro",
+        "rawPath": "data/raw/alpha-vantage/macro/FEDERAL_FUNDS_RATE.json",
+        "processedPath": "data/processed/macro/federal_funds_rate.json",
+        "status": "planned",
+        "cleaned": false,
+        "count": null,
+        "message": "Raw macro file has not been downloaded yet."
+      },
+      {
+        "id": "real_gdp-macro",
+        "symbol": null,
+        "function": "REAL_GDP",
+        "type": "macro",
+        "rawPath": "data/raw/alpha-vantage/macro/REAL_GDP.json",
+        "processedPath": "data/processed/macro/real_gdp.json",
+        "status": "planned",
+        "cleaned": false,
+        "count": null,
+        "message": "Raw macro file has not been downloaded yet."
+      },
+      {
+        "id": "unemployment-macro",
+        "symbol": null,
+        "function": "UNEMPLOYMENT",
+        "type": "macro",
+        "rawPath": "data/raw/alpha-vantage/macro/UNEMPLOYMENT.json",
+        "processedPath": "data/processed/macro/unemployment.json",
+        "status": "planned",
+        "cleaned": false,
+        "count": null,
+        "message": "Raw macro file has not been downloaded yet."
+      },
+      {
+        "id": "nonfarm_payroll-macro",
+        "symbol": null,
+        "function": "NONFARM_PAYROLL",
+        "type": "macro",
+        "rawPath": "data/raw/alpha-vantage/macro/NONFARM_PAYROLL.json",
+        "processedPath": "data/processed/macro/nonfarm_payroll.json",
+        "status": "planned",
+        "cleaned": false,
+        "count": null,
+        "message": "Raw macro file has not been downloaded yet."
+      },
+      {
+        "id": "treasury_yield-macro",
+        "symbol": null,
+        "function": "TREASURY_YIELD",
+        "type": "macro",
+        "rawPath": "data/raw/alpha-vantage/macro/TREASURY_YIELD.json",
+        "processedPath": "data/processed/macro/treasury_yield_10year.json",
+        "status": "planned",
+        "cleaned": false,
+        "count": null,
+        "message": "Raw macro file has not been downloaded yet."
+      }
+    ],
+    "summary": {
+      "prices": {
+        "ok": 1
+      },
+      "companies": {
+        "raw": 5,
+        "ok": 7,
+        "demoDerived": 6
+      },
+      "macro": {
+        "ok": 1
+      }
+    }
+  },
+  "demoQuestions": [
+    "为什么利率上升会导致成长股下跌？",
+    "为什么收益率上升时债券价格会下跌？",
+    "收益率曲线倒挂意味着什么？",
+    "为什么一家盈利公司可能现金流很差？",
+    "高 PE 一定代表估值过高吗？",
+    "通胀如何在金融系统中传导？",
+    "美元走强或油价上涨会影响什么？"
+  ],
+  "disclaimer": "This dataset is for financial education and local demo workflows only. It does not provide investment, legal, tax, or trading advice."
+}

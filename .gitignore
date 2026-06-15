@@ -1,0 +1,39 @@
+# Environment
+.env
+.env.*
+!.env.example
+Alpha vantage api key.txt
+*api key*.txt
+*API key*.txt
+*secret*.txt
+*Secret*.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+build/
+.vite/
+.vite-cache/
+.vite-build/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

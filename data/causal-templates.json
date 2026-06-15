@@ -1,0 +1,180 @@
+[
+  {
+    "id": "inflation-shock",
+    "title": "通胀冲击",
+    "summary": "价格压力上升会改变央行反应函数、利率预期和资产估值。",
+    "nodes": [
+      {"id": "cpi-up", "label": "CPI 上升", "conceptId": "cpi", "type": "macro"},
+      {"id": "inflation-expectations-up", "label": "通胀预期上升", "conceptId": "inflation", "type": "macro"},
+      {"id": "hike-expectations-up", "label": "加息预期上升", "conceptId": "monetary-policy", "type": "policy"},
+      {"id": "yields-up", "label": "国债收益率上升", "conceptId": "yield", "type": "rates"},
+      {"id": "discount-rate-up", "label": "贴现率上升", "conceptId": "discount-rate", "type": "valuation"},
+      {"id": "growth-valuation-down", "label": "成长股估值收缩", "conceptId": "growth-stock", "type": "equity"}
+    ],
+    "edges": [
+      {"from": "cpi-up", "to": "inflation-expectations-up", "impact": "positive", "explanation": "实际价格读数偏强会强化市场对未来通胀的判断。"},
+      {"from": "inflation-expectations-up", "to": "hike-expectations-up", "impact": "positive", "explanation": "若通胀更顽固，市场会预期央行维持更紧的政策。"},
+      {"from": "hike-expectations-up", "to": "yields-up", "impact": "positive", "explanation": "政策路径上移通常会推高短端利率，并影响长端收益率。"},
+      {"from": "yields-up", "to": "discount-rate-up", "impact": "positive", "explanation": "无风险利率上升会抬高未来现金流的折现率。"},
+      {"from": "discount-rate-up", "to": "growth-valuation-down", "impact": "negative", "explanation": "成长股价值更依赖远期现金流，因此对贴现率更敏感。"}
+    ],
+    "explanations": [
+      "通胀冲击不是只影响物价，也会通过政策预期和利率改变资产定价。",
+      "如果盈利预期同时改善，股票影响可能被部分抵消。"
+    ],
+    "impact": {
+      "equities": "negative for long-duration growth equities",
+      "bonds": "negative for duration-sensitive bonds",
+      "commodities": "mixed; inflation hedges may benefit but real rates matter",
+      "dataRefs": ["processed/macro/inflation.json", "processed/macro/rates.json", "processed/prices/qqq.daily.json", "processed/prices/tlt.daily.json"]
+    }
+  },
+  {
+    "id": "interest-rate-rise",
+    "title": "利率上升",
+    "summary": "收益率上升会压低债券现值，并提高股票未来现金流的折现率。",
+    "nodes": [
+      {"id": "policy-rate-up", "label": "政策利率上升", "conceptId": "federal-funds-rate", "type": "policy"},
+      {"id": "market-yield-up", "label": "市场收益率上升", "conceptId": "yield", "type": "rates"},
+      {"id": "bond-price-down", "label": "债券价格下跌", "conceptId": "bond", "type": "bond"},
+      {"id": "duration-loss-up", "label": "久期损失放大", "conceptId": "duration", "type": "risk"},
+      {"id": "equity-discount-up", "label": "股票贴现率上升", "conceptId": "discount-rate", "type": "valuation"},
+      {"id": "growth-stock-pressure", "label": "成长股承压", "conceptId": "growth-stock", "type": "equity"}
+    ],
+    "edges": [
+      {"from": "policy-rate-up", "to": "market-yield-up", "impact": "positive", "explanation": "政策利率上移会影响整条利率曲线的定价。"},
+      {"from": "market-yield-up", "to": "bond-price-down", "impact": "negative", "explanation": "债券固定现金流以更高收益率贴现后，当前价格下降。"},
+      {"from": "market-yield-up", "to": "duration-loss-up", "impact": "positive", "explanation": "久期越长，给定利率变化带来的价格敏感度越高。"},
+      {"from": "market-yield-up", "to": "equity-discount-up", "impact": "positive", "explanation": "股票估值模型中的回报要求随无风险利率上升。"},
+      {"from": "equity-discount-up", "to": "growth-stock-pressure", "impact": "negative", "explanation": "远期增长预期占比高的股票更容易被估值压缩。"}
+    ],
+    "explanations": [
+      "债券价格和收益率反向变动，是固定现金流折现数学的直接结果。",
+      "股票受影响的程度取决于盈利增长是否足以抵消贴现率上升。"
+    ],
+    "impact": {
+      "equities": "negative for high-valuation growth stocks",
+      "bonds": "negative for long-duration bonds",
+      "cash": "relatively more attractive as short rates rise",
+      "dataRefs": ["processed/prices/qqq.daily.json", "processed/prices/tlt.daily.json", "processed/macro/rates.json"]
+    }
+  },
+  {
+    "id": "usd-strength",
+    "title": "美元走强",
+    "summary": "美元升值会影响大宗商品、黄金、跨国公司收入换算和全球金融条件。",
+    "nodes": [
+      {"id": "usd-up", "label": "美元走强", "conceptId": "usd-strength", "type": "fx"},
+      {"id": "commodity-pressure", "label": "美元计价商品承压", "conceptId": "commodity", "type": "commodity"},
+      {"id": "gold-pressure", "label": "黄金价格承压", "conceptId": "gold", "type": "commodity"},
+      {"id": "foreign-revenue-translation", "label": "海外收入换算减少", "conceptId": "foreign-exchange-risk", "type": "equity"},
+      {"id": "global-liquidity-tightens", "label": "全球美元流动性趋紧", "conceptId": "liquidity-risk", "type": "risk"}
+    ],
+    "edges": [
+      {"from": "usd-up", "to": "commodity-pressure", "impact": "negative", "explanation": "许多商品以美元计价，美元走强会提高非美元买家的购买成本。"},
+      {"from": "usd-up", "to": "gold-pressure", "impact": "negative", "explanation": "美元和实际利率走强时，非收益型黄金的相对吸引力可能下降。"},
+      {"from": "usd-up", "to": "foreign-revenue-translation", "impact": "negative", "explanation": "跨国企业海外收入换回美元后可能减少。"},
+      {"from": "usd-up", "to": "global-liquidity-tightens", "impact": "positive", "explanation": "美元融资成本和偿债压力可能上升，尤其影响美元负债主体。"}
+    ],
+    "explanations": [
+      "美元走强对美国进口通胀可能偏缓和，但对跨国盈利和新兴市场流动性可能偏负面。",
+      "黄金受美元影响，也受实际利率和避险需求共同影响。"
+    ],
+    "impact": {
+      "commodities": "often negative in USD terms",
+      "gold": "often negative when real rates also rise",
+      "multinationals": "negative translation effect on foreign revenue",
+      "dataRefs": ["processed/prices/uup.daily.json", "processed/prices/gld.daily.json"]
+    }
+  },
+  {
+    "id": "oil-price-rise",
+    "title": "油价上涨",
+    "summary": "油价上涨会推高能源成本，影响通胀、企业利润率和消费者实际购买力。",
+    "nodes": [
+      {"id": "oil-up", "label": "油价上涨", "conceptId": "oil-price", "type": "commodity"},
+      {"id": "energy-cost-up", "label": "能源成本上升", "conceptId": "commodity", "type": "cost"},
+      {"id": "headline-inflation-up", "label": "整体通胀上升", "conceptId": "inflation", "type": "macro"},
+      {"id": "margin-pressure", "label": "企业利润率承压", "conceptId": "margin", "type": "financials"},
+      {"id": "consumer-spending-pressure", "label": "消费支出受挤压", "conceptId": "recession", "type": "macro"},
+      {"id": "energy-equities-support", "label": "能源企业收入受支撑", "conceptId": "earnings", "type": "equity"}
+    ],
+    "edges": [
+      {"from": "oil-up", "to": "energy-cost-up", "impact": "positive", "explanation": "原油价格会传导到汽油、运输、化工和能源投入成本。"},
+      {"from": "energy-cost-up", "to": "headline-inflation-up", "impact": "positive", "explanation": "能源是整体通胀篮子的重要组成部分。"},
+      {"from": "energy-cost-up", "to": "margin-pressure", "impact": "negative", "explanation": "无法完全转嫁成本的企业利润率会被压缩。"},
+      {"from": "energy-cost-up", "to": "consumer-spending-pressure", "impact": "positive", "explanation": "能源账单上升会减少家庭可用于其他消费的收入。"},
+      {"from": "oil-up", "to": "energy-equities-support", "impact": "positive", "explanation": "能源生产商收入通常受油价上涨支撑。"}
+    ],
+    "explanations": [
+      "油价上涨对整体市场不一定单向，因为能源企业和耗能企业受到的影响不同。",
+      "持续油价冲击可能通过通胀预期影响央行政策。"
+    ],
+    "impact": {
+      "inflation": "positive for headline inflation",
+      "margins": "negative for energy-intensive companies",
+      "energyEquities": "potentially positive",
+      "dataRefs": ["processed/prices/uso.daily.json", "processed/macro/inflation.json"]
+    }
+  },
+  {
+    "id": "earnings-slowdown",
+    "title": "企业盈利放缓",
+    "summary": "盈利预期下修会影响估值倍数、风险偏好和信贷条件。",
+    "nodes": [
+      {"id": "revenue-growth-slows", "label": "收入增长放缓", "conceptId": "revenue", "type": "financials"},
+      {"id": "margin-compression", "label": "利润率压缩", "conceptId": "margin", "type": "financials"},
+      {"id": "earnings-down", "label": "盈利预期下修", "conceptId": "earnings", "type": "financials"},
+      {"id": "valuation-multiple-pressure", "label": "估值倍数承压", "conceptId": "pe-ratio", "type": "valuation"},
+      {"id": "equity-price-pressure", "label": "股价承压", "conceptId": "stock", "type": "equity"},
+      {"id": "credit-spread-risk", "label": "信用风险溢价上升", "conceptId": "credit-risk", "type": "risk"}
+    ],
+    "edges": [
+      {"from": "revenue-growth-slows", "to": "earnings-down", "impact": "negative", "explanation": "收入放缓会减少利润增长的基础。"},
+      {"from": "margin-compression", "to": "earnings-down", "impact": "negative", "explanation": "成本压力或定价能力下降会压低单位收入利润。"},
+      {"from": "earnings-down", "to": "valuation-multiple-pressure", "impact": "negative", "explanation": "盈利可见度下降时，投资者愿意支付的倍数通常下降。"},
+      {"from": "valuation-multiple-pressure", "to": "equity-price-pressure", "impact": "negative", "explanation": "盈利和估值倍数同时走弱会形成双重压力。"},
+      {"from": "earnings-down", "to": "credit-spread-risk", "impact": "positive", "explanation": "盈利走弱可能削弱偿债能力，推高信用风险补偿。"}
+    ],
+    "explanations": [
+      "股价不只看当前盈利，也看未来盈利路径和市场愿意给出的估值倍数。",
+      "如果现金流稳定、资产负债表强，盈利放缓的风险可能较可控。"
+    ],
+    "impact": {
+      "equities": "negative when earnings estimates and multiples both fall",
+      "credit": "negative if debt service capacity weakens",
+      "qualityCompanies": "less vulnerable when cash flow remains resilient",
+      "dataRefs": ["processed/companies/aapl.financials.json", "processed/companies/msft.financials.json", "processed/companies/nvda.financials.json"]
+    }
+  },
+  {
+    "id": "yield-curve-inversion",
+    "title": "收益率曲线倒挂",
+    "summary": "短端收益率高于长端收益率，通常反映紧缩政策和未来增长放缓预期并存。",
+    "nodes": [
+      {"id": "short-rates-up", "label": "短端利率上升", "conceptId": "federal-funds-rate", "type": "rates"},
+      {"id": "long-growth-expectations-down", "label": "长期增长预期下降", "conceptId": "recession", "type": "macro"},
+      {"id": "curve-inverts", "label": "收益率曲线倒挂", "conceptId": "yield-curve-inversion", "type": "rates"},
+      {"id": "bank-margin-pressure", "label": "银行期限利差承压", "conceptId": "margin", "type": "financials"},
+      {"id": "credit-tightening", "label": "信贷条件收紧", "conceptId": "credit-risk", "type": "risk"},
+      {"id": "recession-risk-up", "label": "衰退风险上升", "conceptId": "recession", "type": "macro"}
+    ],
+    "edges": [
+      {"from": "short-rates-up", "to": "curve-inverts", "impact": "positive", "explanation": "央行紧缩会直接推高短端利率。"},
+      {"from": "long-growth-expectations-down", "to": "curve-inverts", "impact": "positive", "explanation": "如果市场预期未来增长和通胀下降，长端收益率可能低于短端。"},
+      {"from": "curve-inverts", "to": "bank-margin-pressure", "impact": "negative", "explanation": "借短贷长的传统息差模式在倒挂环境下更难赚钱。"},
+      {"from": "bank-margin-pressure", "to": "credit-tightening", "impact": "positive", "explanation": "银行盈利和风险偏好下降时，放贷标准可能更严格。"},
+      {"from": "credit-tightening", "to": "recession-risk-up", "impact": "positive", "explanation": "融资可得性下降会压制投资和消费。"}
+    ],
+    "explanations": [
+      "收益率曲线倒挂不是衰退的机械倒计时，但它说明政策紧缩和增长担忧同时存在。",
+      "需要结合就业、信贷、企业盈利和金融条件一起判断。"
+    ],
+    "impact": {
+      "banks": "negative for traditional net interest margin",
+      "equities": "uncertain; often raises risk premium",
+      "bonds": "long-duration bonds may benefit if recession risk dominates",
+      "dataRefs": ["processed/macro/rates.json", "processed/prices/tlt.daily.json", "processed/prices/spy.daily.json"]
+    }
+  }
+]

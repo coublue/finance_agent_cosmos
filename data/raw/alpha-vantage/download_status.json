@@ -1,0 +1,98 @@
+{
+  "source": "Alpha Vantage",
+  "updatedAt": "2026-06-15T09:58:28Z",
+  "records": [
+    {
+      "checkedAt": "2026-06-15T00:59:03Z",
+      "category": "prices",
+      "symbol": "SPY",
+      "function": "TIME_SERIES_DAILY",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/prices/SPY_TIME_SERIES_DAILY.json",
+      "error": null,
+      "params": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "SPY",
+        "outputsize": "compact"
+      }
+    },
+    {
+      "checkedAt": "2026-06-15T00:59:43Z",
+      "category": "fundamentals",
+      "symbol": "AAPL",
+      "function": "OVERVIEW",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/fundamentals/AAPL_OVERVIEW.json",
+      "error": null,
+      "params": {
+        "function": "OVERVIEW",
+        "symbol": "AAPL"
+      }
+    },
+    {
+      "checkedAt": "2026-06-15T00:59:59Z",
+      "category": "macro",
+      "symbol": null,
+      "function": "CPI",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/macro/CPI.json",
+      "error": null,
+      "params": {
+        "function": "CPI",
+        "interval": "monthly"
+      }
+    },
+    {
+      "checkedAt": "2026-06-15T09:57:23Z",
+      "category": "fundamentals",
+      "symbol": "AAPL",
+      "function": "INCOME_STATEMENT",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/fundamentals/AAPL_INCOME_STATEMENT.json",
+      "error": null,
+      "params": {
+        "function": "INCOME_STATEMENT",
+        "symbol": "AAPL"
+      }
+    },
+    {
+      "checkedAt": "2026-06-15T09:57:40Z",
+      "category": "fundamentals",
+      "symbol": "AAPL",
+      "function": "BALANCE_SHEET",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/fundamentals/AAPL_BALANCE_SHEET.json",
+      "error": null,
+      "params": {
+        "function": "BALANCE_SHEET",
+        "symbol": "AAPL"
+      }
+    },
+    {
+      "checkedAt": "2026-06-15T09:57:57Z",
+      "category": "fundamentals",
+      "symbol": "AAPL",
+      "function": "CASH_FLOW",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/fundamentals/AAPL_CASH_FLOW.json",
+      "error": null,
+      "params": {
+        "function": "CASH_FLOW",
+        "symbol": "AAPL"
+      }
+    },
+    {
+      "checkedAt": "2026-06-15T09:58:13Z",
+      "category": "fundamentals",
+      "symbol": "AAPL",
+      "function": "EARNINGS",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/fundamentals/AAPL_EARNINGS.json",
+      "error": null,
+      "params": {
+        "function": "EARNINGS",
+        "symbol": "AAPL"
+      }
+    }
+  ]
+}

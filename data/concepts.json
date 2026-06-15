@@ -1,0 +1,422 @@
+[
+  {
+    "id": "inflation",
+    "name": "通货膨胀",
+    "domain": "宏观经济",
+    "definition": "商品和服务价格水平持续上升，使货币购买力下降，并影响央行政策、利率和资产估值。",
+    "difficulty": "beginner",
+    "relatedConceptIds": ["cpi", "monetary-policy", "real-rate", "equity-valuation"],
+    "exampleQuestions": ["通胀如何在金融系统中传导？", "为什么通胀上升会影响成长股估值？"],
+    "dataRefs": ["processed/macro/inflation.json", "raw/alpha-vantage/macro/CPI.json"]
+  },
+  {
+    "id": "cpi",
+    "name": "消费者价格指数 CPI",
+    "domain": "宏观经济",
+    "definition": "衡量一篮子消费品和服务价格变化的指标，常用于观察居民端通胀压力。",
+    "difficulty": "beginner",
+    "relatedConceptIds": ["inflation", "monetary-policy", "federal-funds-rate"],
+    "exampleQuestions": ["CPI 上升为什么会改变市场对加息的预期？"],
+    "dataRefs": ["raw/alpha-vantage/macro/CPI.json"]
+  },
+  {
+    "id": "monetary-policy",
+    "name": "货币政策",
+    "domain": "宏观经济",
+    "definition": "央行通过政策利率、资产购买和流动性工具影响经济活动、通胀和金融条件。",
+    "difficulty": "beginner",
+    "relatedConceptIds": ["federal-funds-rate", "yield", "discount-rate", "inflation"],
+    "exampleQuestions": ["为什么利率上升会导致成长股下跌？"],
+    "dataRefs": ["processed/macro/rates.json", "raw/alpha-vantage/macro/FEDERAL_FUNDS_RATE.json"]
+  },
+  {
+    "id": "federal-funds-rate",
+    "name": "联邦基金利率",
+    "domain": "宏观经济",
+    "definition": "美国银行间隔夜拆借利率，是美联储政策立场的核心锚点之一。",
+    "difficulty": "intermediate",
+    "relatedConceptIds": ["monetary-policy", "yield", "yield-curve", "discount-rate"],
+    "exampleQuestions": ["政策利率上升如何传导到债券和股票市场？"],
+    "dataRefs": ["processed/macro/rates.json", "raw/alpha-vantage/macro/FEDERAL_FUNDS_RATE.json"]
+  },
+  {
+    "id": "usd-strength",
+    "name": "美元走强",
+    "domain": "宏观经济",
+    "definition": "美元相对其他货币升值，通常会影响大宗商品、跨国企业收入换算和全球流动性。",
+    "difficulty": "intermediate",
+    "relatedConceptIds": ["commodity", "gold", "foreign-exchange-risk", "earnings"],
+    "exampleQuestions": ["美元走强为什么可能压制黄金和海外收入？"],
+    "dataRefs": ["processed/prices/uup.daily.json", "processed/prices/gld.daily.json"]
+  },
+  {
+    "id": "stock",
+    "name": "股票",
+    "domain": "股票",
+    "definition": "代表公司所有权份额的证券，价格受盈利、估值、利率、风险偏好和市场情绪影响。",
+    "difficulty": "beginner",
+    "relatedConceptIds": ["earnings", "equity-valuation", "pe-ratio", "market-risk"],
+    "exampleQuestions": ["股票价格为什么会同时受盈利和利率影响？"],
+    "dataRefs": ["processed/prices/spy.daily.json"]
+  },
+  {
+    "id": "growth-stock",
+    "name": "成长股",
+    "domain": "股票",
+    "definition": "市场预期未来收入或利润增长较快的股票，估值通常对贴现率变化更敏感。",
+    "difficulty": "beginner",
+    "relatedConceptIds": ["equity-valuation", "discount-rate", "duration-equity", "pe-ratio"],
+    "exampleQuestions": ["为什么利率上升会导致成长股下跌？"],
+    "dataRefs": ["processed/prices/qqq.daily.json", "raw/alpha-vantage/prices/QQQ_TIME_SERIES_DAILY.json"]
+  },
+  {
+    "id": "equity-valuation",
+    "name": "股票估值",
+    "domain": "股票",
+    "definition": "用盈利、现金流、增长、风险和贴现率评估股票价格是否反映合理预期的过程。",
+    "difficulty": "intermediate",
+    "relatedConceptIds": ["discount-rate", "earnings", "free-cash-flow", "pe-ratio"],
+    "exampleQuestions": ["高 PE 一定代表估值过高吗？"],
+    "dataRefs": ["processed/companies/aapl.financials.json", "processed/companies/msft.financials.json"]
+  },
+  {
+    "id": "pe-ratio",
+    "name": "市盈率 PE",
+    "domain": "股票",
+    "definition": "股价与每股收益的比率，反映市场愿意为当前盈利支付的倍数。",
+    "difficulty": "beginner",
+    "relatedConceptIds": ["earnings", "equity-valuation", "growth-stock"],
+    "exampleQuestions": ["高 PE 一定代表估值过高吗？"],
+    "dataRefs": ["raw/alpha-vantage/fundamentals/AAPL_OVERVIEW.json", "raw/alpha-vantage/fundamentals/MSFT_OVERVIEW.json"]
+  },
+  {
+    "id": "earnings",
+    "name": "企业盈利",
+    "domain": "财务报表",
+    "definition": "公司在一定期间内实现的会计利润，是估值、分红能力和市场预期的重要基础。",
+    "difficulty": "beginner",
+    "relatedConceptIds": ["income-statement", "revenue", "margin", "free-cash-flow"],
+    "exampleQuestions": ["为什么企业盈利放缓会影响股价？"],
+    "dataRefs": ["raw/alpha-vantage/fundamentals/AAPL_EARNINGS.json", "raw/alpha-vantage/fundamentals/NVDA_EARNINGS.json"]
+  },
+  {
+    "id": "revenue",
+    "name": "收入",
+    "domain": "财务报表",
+    "definition": "公司销售产品或服务取得的营业流入，是利润表的起点。",
+    "difficulty": "beginner",
+    "relatedConceptIds": ["income-statement", "earnings", "margin"],
+    "exampleQuestions": ["收入增长和利润增长为什么可能不同步？"],
+    "dataRefs": ["processed/companies/aapl.financials.json", "processed/companies/nvda.financials.json"]
+  },
+  {
+    "id": "margin",
+    "name": "利润率",
+    "domain": "财务报表",
+    "definition": "利润占收入的比例，用来观察企业定价能力、成本压力和经营效率。",
+    "difficulty": "intermediate",
+    "relatedConceptIds": ["earnings", "income-statement", "operating-leverage"],
+    "exampleQuestions": ["利润率下降为什么会放大盈利放缓？"],
+    "dataRefs": ["processed/companies/msft.financials.json", "raw/alpha-vantage/fundamentals/MSFT_INCOME_STATEMENT.json"]
+  },
+  {
+    "id": "income-statement",
+    "name": "利润表",
+    "domain": "财务报表",
+    "definition": "展示公司在一段时间内收入、成本、费用和利润的财务报表。",
+    "difficulty": "beginner",
+    "relatedConceptIds": ["revenue", "earnings", "margin", "cash-flow-statement"],
+    "exampleQuestions": ["利润表和现金流量表为什么会给出不同信号？"],
+    "dataRefs": ["raw/alpha-vantage/fundamentals/AAPL_INCOME_STATEMENT.json"]
+  },
+  {
+    "id": "balance-sheet",
+    "name": "资产负债表",
+    "domain": "财务报表",
+    "definition": "展示某一时点公司资产、负债和股东权益结构的财务报表。",
+    "difficulty": "beginner",
+    "relatedConceptIds": ["leverage", "cash-flow-statement", "credit-risk"],
+    "exampleQuestions": ["资产负债表如何帮助识别财务风险？"],
+    "dataRefs": ["raw/alpha-vantage/fundamentals/AAPL_BALANCE_SHEET.json"]
+  },
+  {
+    "id": "cash-flow-statement",
+    "name": "现金流量表",
+    "domain": "财务报表",
+    "definition": "展示公司经营、投资和融资活动产生现金流入和流出的报表。",
+    "difficulty": "beginner",
+    "relatedConceptIds": ["free-cash-flow", "income-statement", "working-capital"],
+    "exampleQuestions": ["为什么一家盈利公司可能现金流很差？"],
+    "dataRefs": ["raw/alpha-vantage/fundamentals/AAPL_CASH_FLOW.json", "processed/companies/aapl.financials.json"]
+  },
+  {
+    "id": "free-cash-flow",
+    "name": "自由现金流",
+    "domain": "财务报表",
+    "definition": "企业经营现金流扣除维持或扩张业务所需资本开支后的现金，反映可支配现金创造能力。",
+    "difficulty": "intermediate",
+    "relatedConceptIds": ["cash-flow-statement", "earnings", "working-capital", "equity-valuation"],
+    "exampleQuestions": ["为什么利润增长但自由现金流可能下降？"],
+    "dataRefs": ["processed/companies/msft.financials.json", "raw/alpha-vantage/fundamentals/MSFT_CASH_FLOW.json"]
+  },
+  {
+    "id": "working-capital",
+    "name": "营运资本",
+    "domain": "财务报表",
+    "definition": "应收账款、存货、应付账款等日常经营项目占用或释放的资金。",
+    "difficulty": "intermediate",
+    "relatedConceptIds": ["free-cash-flow", "cash-flow-statement", "balance-sheet"],
+    "exampleQuestions": ["营运资本增加为什么会拖累经营现金流？"],
+    "dataRefs": ["raw/alpha-vantage/fundamentals/AAPL_BALANCE_SHEET.json", "raw/alpha-vantage/fundamentals/AAPL_CASH_FLOW.json"]
+  },
+  {
+    "id": "bond",
+    "name": "债券",
+    "domain": "债券",
+    "definition": "发行人承诺按约定支付利息和本金的债务工具，价格与市场收益率通常反向变动。",
+    "difficulty": "beginner",
+    "relatedConceptIds": ["yield", "duration", "credit-risk", "yield-curve"],
+    "exampleQuestions": ["为什么收益率上升时债券价格会下跌？"],
+    "dataRefs": ["processed/prices/tlt.daily.json", "raw/alpha-vantage/prices/TLT_TIME_SERIES_DAILY.json"]
+  },
+  {
+    "id": "yield",
+    "name": "债券收益率",
+    "domain": "债券",
+    "definition": "投资者持有债券可获得的预期回报率，受票息、价格、期限和信用风险影响。",
+    "difficulty": "beginner",
+    "relatedConceptIds": ["bond", "duration", "yield-curve", "discount-rate"],
+    "exampleQuestions": ["为什么债券价格和收益率会反向变动？"],
+    "dataRefs": ["processed/macro/rates.json"]
+  },
+  {
+    "id": "duration",
+    "name": "久期",
+    "domain": "债券",
+    "definition": "衡量债券现金流平均回收时间以及价格对利率变化敏感度的指标。",
+    "difficulty": "intermediate",
+    "relatedConceptIds": ["bond", "yield", "interest-rate-risk"],
+    "exampleQuestions": ["为什么长久期债券对利率更敏感？"],
+    "dataRefs": ["processed/prices/tlt.daily.json"]
+  },
+  {
+    "id": "yield-curve",
+    "name": "收益率曲线",
+    "domain": "债券",
+    "definition": "不同期限债券收益率的排列形态，反映市场对增长、通胀和政策路径的预期。",
+    "difficulty": "intermediate",
+    "relatedConceptIds": ["yield", "federal-funds-rate", "recession", "duration"],
+    "exampleQuestions": ["收益率曲线倒挂意味着什么？"],
+    "dataRefs": ["processed/macro/rates.json"]
+  },
+  {
+    "id": "yield-curve-inversion",
+    "name": "收益率曲线倒挂",
+    "domain": "债券",
+    "definition": "短期收益率高于长期收益率的形态，常被视为增长放缓或衰退风险上升的信号。",
+    "difficulty": "intermediate",
+    "relatedConceptIds": ["yield-curve", "recession", "monetary-policy", "credit-risk"],
+    "exampleQuestions": ["收益率曲线倒挂意味着什么？"],
+    "dataRefs": ["processed/macro/rates.json"]
+  },
+  {
+    "id": "discount-rate",
+    "name": "贴现率",
+    "domain": "风险管理",
+    "definition": "将未来现金流折算为当前价值时使用的回报要求，通常与无风险利率和风险溢价相关。",
+    "difficulty": "intermediate",
+    "relatedConceptIds": ["equity-valuation", "growth-stock", "yield", "risk-premium"],
+    "exampleQuestions": ["为什么贴现率上升会压缩估值？"],
+    "dataRefs": ["processed/macro/rates.json", "processed/prices/qqq.daily.json"]
+  },
+  {
+    "id": "market-risk",
+    "name": "市场风险",
+    "domain": "风险管理",
+    "definition": "由于利率、股票、汇率、大宗商品或整体风险偏好变化导致资产价值波动的风险。",
+    "difficulty": "beginner",
+    "relatedConceptIds": ["volatility", "risk-premium", "stock", "commodity"],
+    "exampleQuestions": ["市场风险和公司基本面风险有什么不同？"],
+    "dataRefs": ["processed/prices/spy.daily.json", "processed/prices/qqq.daily.json"]
+  },
+  {
+    "id": "credit-risk",
+    "name": "信用风险",
+    "domain": "风险管理",
+    "definition": "借款人或发行人无法按时支付利息、本金或其他合同义务的风险。",
+    "difficulty": "intermediate",
+    "relatedConceptIds": ["bond", "yield", "leverage", "financial-crisis"],
+    "exampleQuestions": ["信用风险上升为什么会推高融资成本？"],
+    "dataRefs": ["processed/prices/spy.daily.json", "processed/prices/tlt.daily.json"]
+  },
+  {
+    "id": "liquidity-risk",
+    "name": "流动性风险",
+    "domain": "风险管理",
+    "definition": "资产无法以合理价格快速买卖，或机构无法及时获得现金满足义务的风险。",
+    "difficulty": "intermediate",
+    "relatedConceptIds": ["market-risk", "credit-risk", "financial-crisis"],
+    "exampleQuestions": ["为什么流动性枯竭会放大市场下跌？"],
+    "dataRefs": ["processed/prices/spy.daily.json"]
+  },
+  {
+    "id": "option",
+    "name": "期权",
+    "domain": "衍生品",
+    "definition": "赋予持有人在未来以约定价格买入或卖出标的资产权利的衍生品合约。",
+    "difficulty": "intermediate",
+    "relatedConceptIds": ["volatility", "hedging", "derivative"],
+    "exampleQuestions": ["期权为什么会受到波动率影响？"],
+    "dataRefs": []
+  },
+  {
+    "id": "derivative",
+    "name": "衍生品",
+    "domain": "衍生品",
+    "definition": "价值来源于股票、债券、利率、汇率或商品等标的资产的金融合约。",
+    "difficulty": "beginner",
+    "relatedConceptIds": ["option", "futures", "hedging", "market-risk"],
+    "exampleQuestions": ["衍生品如何用于对冲风险？"],
+    "dataRefs": []
+  },
+  {
+    "id": "futures",
+    "name": "期货",
+    "domain": "衍生品",
+    "definition": "约定在未来日期以特定价格买卖标的资产的标准化合约，常用于商品和金融资产风险管理。",
+    "difficulty": "intermediate",
+    "relatedConceptIds": ["commodity", "oil-price", "hedging", "derivative"],
+    "exampleQuestions": ["油价上涨如何通过期货市场影响企业成本预期？"],
+    "dataRefs": ["processed/prices/uso.daily.json"]
+  },
+  {
+    "id": "volatility",
+    "name": "波动率",
+    "domain": "风险管理",
+    "definition": "资产价格变化幅度的统计或预期指标，常用来衡量不确定性和风险定价。",
+    "difficulty": "intermediate",
+    "relatedConceptIds": ["option", "market-risk", "risk-premium"],
+    "exampleQuestions": ["波动率上升为什么会影响期权价格和风险偏好？"],
+    "dataRefs": ["processed/prices/spy.daily.json"]
+  },
+  {
+    "id": "hedging",
+    "name": "对冲",
+    "domain": "衍生品",
+    "definition": "通过持有相关资产或衍生品来降低特定风险暴露的风险管理方法。",
+    "difficulty": "intermediate",
+    "relatedConceptIds": ["derivative", "option", "futures", "market-risk"],
+    "exampleQuestions": ["公司如何对冲油价或汇率风险？"],
+    "dataRefs": ["processed/prices/uso.daily.json", "processed/prices/uup.daily.json"]
+  },
+  {
+    "id": "commodity",
+    "name": "大宗商品",
+    "domain": "市场事件",
+    "definition": "原油、黄金、农产品等标准化实物资产，其价格会影响通胀、企业成本和全球贸易。",
+    "difficulty": "beginner",
+    "relatedConceptIds": ["oil-price", "gold", "inflation", "futures"],
+    "exampleQuestions": ["油价上涨如何影响通胀和企业利润？"],
+    "dataRefs": ["processed/prices/uso.daily.json", "processed/prices/gld.daily.json"]
+  },
+  {
+    "id": "oil-price",
+    "name": "油价",
+    "domain": "市场事件",
+    "definition": "原油市场价格，受供需、地缘政治、库存和美元影响，并会传导到能源成本和通胀预期。",
+    "difficulty": "beginner",
+    "relatedConceptIds": ["commodity", "inflation", "margin", "futures"],
+    "exampleQuestions": ["油价上涨如何推高通胀叙事？"],
+    "dataRefs": ["processed/prices/uso.daily.json", "raw/alpha-vantage/prices/USO_TIME_SERIES_DAILY.json"]
+  },
+  {
+    "id": "gold",
+    "name": "黄金",
+    "domain": "市场事件",
+    "definition": "常被视为避险和抗通胀资产，其价格受实际利率、美元和风险偏好影响。",
+    "difficulty": "beginner",
+    "relatedConceptIds": ["usd-strength", "real-rate", "commodity", "market-risk"],
+    "exampleQuestions": ["美元走强为什么可能压制黄金？"],
+    "dataRefs": ["processed/prices/gld.daily.json", "raw/alpha-vantage/prices/GLD_TIME_SERIES_DAILY.json"]
+  },
+  {
+    "id": "recession",
+    "name": "经济衰退",
+    "domain": "市场事件",
+    "definition": "经济活动显著放缓的阶段，通常伴随盈利压力、失业上升和风险偏好下降。",
+    "difficulty": "intermediate",
+    "relatedConceptIds": ["yield-curve-inversion", "credit-risk", "earnings", "financial-crisis"],
+    "exampleQuestions": ["收益率曲线倒挂为什么会让市场担心衰退？"],
+    "dataRefs": ["processed/macro/rates.json", "processed/prices/spy.daily.json"]
+  },
+  {
+    "id": "financial-crisis",
+    "name": "金融危机",
+    "domain": "市场事件",
+    "definition": "金融体系中信用、流动性和信心同时恶化，导致资产价格剧烈波动和融资功能受损的事件。",
+    "difficulty": "advanced",
+    "relatedConceptIds": ["credit-risk", "liquidity-risk", "leverage", "recession"],
+    "exampleQuestions": ["2008 年金融危机中发生了什么？"],
+    "dataRefs": ["processed/prices/spy.daily.json", "processed/prices/tlt.daily.json"]
+  },
+  {
+    "id": "leverage",
+    "name": "杠杆",
+    "domain": "风险管理",
+    "definition": "使用债务或衍生品放大资产暴露，可能提高收益，也会放大亏损和流动性压力。",
+    "difficulty": "intermediate",
+    "relatedConceptIds": ["balance-sheet", "credit-risk", "financial-crisis"],
+    "exampleQuestions": ["杠杆为什么会在危机中放大损失？"],
+    "dataRefs": ["raw/alpha-vantage/fundamentals/JPM_BALANCE_SHEET.json"]
+  },
+  {
+    "id": "risk-premium",
+    "name": "风险溢价",
+    "domain": "风险管理",
+    "definition": "投资者为承担不确定性而要求的额外回报，是资产估值和融资成本的重要组成部分。",
+    "difficulty": "intermediate",
+    "relatedConceptIds": ["discount-rate", "market-risk", "credit-risk", "volatility"],
+    "exampleQuestions": ["风险溢价上升为什么会压低资产价格？"],
+    "dataRefs": ["processed/prices/spy.daily.json"]
+  },
+  {
+    "id": "real-rate",
+    "name": "实际利率",
+    "domain": "宏观经济",
+    "definition": "名义利率扣除预期通胀后的利率，常影响黄金、成长股和长期资产估值。",
+    "difficulty": "intermediate",
+    "relatedConceptIds": ["inflation", "yield", "gold", "discount-rate"],
+    "exampleQuestions": ["实际利率上升为什么会影响黄金和成长股？"],
+    "dataRefs": ["processed/macro/rates.json", "processed/macro/inflation.json"]
+  },
+  {
+    "id": "operating-leverage",
+    "name": "经营杠杆",
+    "domain": "财务报表",
+    "definition": "固定成本占比较高时，收入变化会对利润产生更大幅度影响的特征。",
+    "difficulty": "intermediate",
+    "relatedConceptIds": ["margin", "earnings", "revenue"],
+    "exampleQuestions": ["为什么收入小幅放缓可能导致利润大幅下滑？"],
+    "dataRefs": ["processed/companies/nvda.financials.json"]
+  },
+  {
+    "id": "interest-rate-risk",
+    "name": "利率风险",
+    "domain": "风险管理",
+    "definition": "利率变化导致债券、股票估值、融资成本或现金流现值变化的风险。",
+    "difficulty": "intermediate",
+    "relatedConceptIds": ["duration", "yield", "discount-rate", "bond"],
+    "exampleQuestions": ["为什么长久期资产更怕利率上升？"],
+    "dataRefs": ["processed/prices/tlt.daily.json", "processed/prices/qqq.daily.json"]
+  },
+  {
+    "id": "foreign-exchange-risk",
+    "name": "汇率风险",
+    "domain": "风险管理",
+    "definition": "汇率变化导致跨国收入、成本、资产或负债换算价值变化的风险。",
+    "difficulty": "intermediate",
+    "relatedConceptIds": ["usd-strength", "hedging", "earnings"],
+    "exampleQuestions": ["美元走强为什么会影响跨国企业盈利？"],
+    "dataRefs": ["processed/prices/uup.daily.json", "processed/companies/aapl.financials.json"]
+  }
+]

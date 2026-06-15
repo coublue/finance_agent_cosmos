@@ -1,0 +1,227 @@
+# Finance Agent Cosmos
+
+Finance Agent Cosmos 是一个金融学习与可视化演示项目。第一阶段 V1 已完成知识星图、因果实验室、Agent 委员会、财务实验室、本地数据浏览和 DeepSeek/fallback 分析链路。
+
+本项目仅用于金融教育、学习和本地演示，不提供投资、法律、税务、交易、买入、卖出或持有建议。
+
+## 技术栈
+
+- 前端：Vite + React + TypeScript
+- 后端：FastAPI
+- 本地数据：`data/` 下的静态知识库与 Alpha Vantage 本地数据包
+- LLM：默认使用 DeepSeek OpenAI-compatible API
+- 默认模型配置：`DEEPSEEK_API_KEY`、`https://api.deepseek.com`、`deepseek-v4-pro`
+
+## 项目结构
+
+```text
+finance_agent_cosmos/
+├─ backend/                         # FastAPI 后端服务
+│  ├─ app/
+│  │  ├─ agents/                    # Agent 分析编排与结构化输出
+│  │  ├─ models/                    # Pydantic 数据模型
+│  │  ├─ routes/                    # API 路由
+│  │  ├─ scripts/                   # Alpha Vantage 下载与规范化脚本
+│  │  ├─ services/                  # 本地数据、DeepSeek、Alpha Vantage 服务封装
+│  │  ├─ config.py                  # 环境变量与配置读取
+│  │  └─ main.py                    # FastAPI 应用入口
+│  ├─ tests/                        # 后端 smoke test
+│  └─ requirements.txt              # 后端依赖
+├─ data/                            # 本地知识库与演示数据
+│  ├─ concepts.json                 # 金融概念节点
+│  ├─ causal-templates.json         # 因果模板
+│  ├─ example-questions.json        # 示例问题
+│  ├─ manifest.json                 # 本地数据清单
+│  ├─ raw/                          # Alpha Vantage 原始响应，不进入前端构建产物
+│  └─ processed/                    # 前后端运行时读取的清洗后 JSON
+├─ docs/                            # 中文项目文档
+│  ├─ 开发交接手册.md
+│  └─ data/
+├─ frontend/                        # Vite React 前端
+│  ├─ src/
+│  │  ├─ components/                # 页面组件
+│  │  ├─ lib/                       # API、本地数据、fallback、格式化工具
+│  │  ├─ styles/                    # 全局样式
+│  │  ├─ types/                     # 前端类型定义
+│  │  ├─ App.tsx                    # 前端主编排
+│  │  └─ main.tsx                   # 前端入口
+│  ├─ package.json
+│  └─ vite.config.ts
+├─ FINANCE_AGENT_COSMOS_V1_PLAN.md  # V1 原始开发计划
+├─ .env.example                     # 环境变量模板
+├─ .gitignore
+└─ README.md
+```
+
+## 功能概览
+
+### 知识星图
+
+首页展示金融概念之间的关系，帮助用户先理解宏观、股票、债券、财务报表、风险和事件之间的联系。
+
+### 因果实验室
+
+因果实验室围绕当前问题展示变量传导路径。左侧栏包含当前问题、问题控制台和一张学习卡片；右侧是因果递进轴和 Agent 委员会分析流程。
+
+### Agent 委员会
+
+工作流为：
+
+```text
+问题拆解 -> 多 Agent 分析 -> 老师 Agent 结论
+```
+
+后端可调用 DeepSeek 生成结构化分析。如果 DeepSeek 未配置或调用失败，系统会返回本地 fallback，保证演示不中断。
+
+### 财务实验室
+
+展示公司概览、利润表/现金流/资产负债表关键指标、趋势折线图、财务风险提示和本地数据覆盖状态。当前可切换 AAPL 以及一组本地 demo 公司财务包。
+
+### 本地数据
+
+展示 manifest 摘要、数据包可用性、SPY 价格预览、CPI 宏观数据摘要和加载提示。
+
+## 环境变量
+
+复制模板：
+
+```powershell
+Copy-Item .env.example .env
+```
+
+填写本地 `.env`，不要提交真实密钥：
+
+```dotenv
+ALPHA_VANTAGE_API_KEY=your_alpha_vantage_key
+DEEPSEEK_API_KEY=your_deepseek_key
+DEEPSEEK_BASE_URL=https://api.deepseek.com
+DEEPSEEK_MODEL=deepseek-v4-pro
+VITE_API_BASE_URL=http://127.0.0.1:8000
+```
+
+说明：
+
+- `ALPHA_VANTAGE_API_KEY` 用于本地数据下载脚本。
+- `DEEPSEEK_API_KEY` 用于后端分析接口。
+- `DEEPSEEK_API_KEY` 缺失时，后端会返回 fallback。
+- `VITE_API_BASE_URL` 默认指向 `http://127.0.0.1:8000`。
+
+## 本地启动
+
+以下命令均在项目根目录执行。
+
+### 1. 安装前端依赖
+
+```powershell
+npm --prefix frontend install
+```
+
+### 2. 安装后端依赖
+
+```powershell
+python -m venv backend\.venv
+backend\.venv\Scripts\python -m pip install -r backend\requirements.txt
+```
+
+### 3. 启动后端
+
+```powershell
+$env:PYTHONPATH = "backend"
+backend\.venv\Scripts\python -m uvicorn app.main:app --app-dir backend --reload --host 127.0.0.1 --port 8000
+```
+
+### 4. 启动前端
+
+```powershell
+npm --prefix frontend run dev -- --host 127.0.0.1 --port 5173
+```
+
+访问：
+
+```text
+http://127.0.0.1:5173
+```
+
+## 数据准备
+
+下载 Alpha Vantage 原始数据：
+
+```powershell
+backend\.venv\Scripts\python backend\app\scripts\download_alpha_vantage.py
+```
+
+规范化成本地运行数据：
+
+```powershell
+backend\.venv\Scripts\python backend\app\scripts\normalize_alpha_vantage.py
+```
+
+免费 API 有调用频率限制，建议分批下载并使用脚本参数控制间隔。更多说明见：
+
+- `data/ALPHA_VANTAGE_DATA_PACKAGE.md`
+- `docs/data/alpha-vantage-local-dataset.md`
+- `docs/data/data-sources.md`
+
+## 构建与检查
+
+推荐执行：
+
+```powershell
+npm --prefix frontend run typecheck
+npm --prefix frontend run build
+python -m compileall backend\app
+python backend\tests\smoke_api.py
+```
+
+说明：
+
+- Vite 使用 `--configLoader runner`，避免 Windows 下 `.vite-temp` 权限问题。
+- 前端构建只暴露必要数据文件：`concepts.json`、`causal-templates.json`、`example-questions.json`、`manifest.json` 和 `processed/`。
+- `data/raw/`、日志、原始下载状态和密钥不会进入前端构建产物。
+
+## 常用 API
+
+后端运行后可访问：
+
+```text
+http://127.0.0.1:8000/health
+http://127.0.0.1:8000/api/concepts
+http://127.0.0.1:8000/api/causal-templates
+http://127.0.0.1:8000/api/local-data/manifest
+http://127.0.0.1:8000/api/local-data/prices/SPY
+http://127.0.0.1:8000/api/company/AAPL/facts
+```
+
+分析接口示例：
+
+```powershell
+Invoke-RestMethod `
+  -Method Post `
+  -Uri http://127.0.0.1:8000/api/analysis `
+  -ContentType "application/json" `
+  -Body '{"question":"收益率曲线倒挂意味着什么？","use_deepseek":true}'
+```
+
+## 安全与提交注意事项
+
+不要提交以下内容：
+
+- `.env`
+- `Alpha vantage api key.txt`
+- 任何包含真实 API key、token、secret 的文本文件
+- `node_modules/`
+- `dist/`
+- Python `__pycache__/`
+
+提交前建议检查：
+
+```powershell
+E:\Git\cmd\git.exe status --short
+E:\Git\cmd\git.exe ls-files
+```
+
+## 已知说明
+
+- 当前额外公司财务包用于本地演示，部分由 AAPL 样例结构派生，不代表真实公司原始财报。
+- 如果需要生产级数据，应重新使用 Alpha Vantage 原始接口下载并规范化每家公司数据。
+- DeepSeek 调用失败不会中断 UI，系统会自动使用 fallback 分析结果。

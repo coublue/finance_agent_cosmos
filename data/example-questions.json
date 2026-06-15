@@ -1,0 +1,58 @@
+[
+  {
+    "id": "demo-growth-stocks-rates",
+    "question": "为什么利率上升会导致成长股下跌？",
+    "templateId": "interest-rate-rise",
+    "conceptIds": ["growth-stock", "discount-rate", "equity-valuation", "yield", "monetary-policy"],
+    "dataRefs": ["processed/prices/qqq.daily.json", "processed/prices/tlt.daily.json", "processed/macro/rates.json"],
+    "suggestedView": "causal-lab"
+  },
+  {
+    "id": "demo-bond-prices-yields",
+    "question": "为什么收益率上升时债券价格会下跌？",
+    "templateId": "interest-rate-rise",
+    "conceptIds": ["bond", "yield", "duration", "interest-rate-risk"],
+    "dataRefs": ["processed/prices/tlt.daily.json", "raw/alpha-vantage/prices/TLT_TIME_SERIES_DAILY.json", "processed/macro/rates.json"],
+    "suggestedView": "causal-lab"
+  },
+  {
+    "id": "demo-yield-curve-inversion",
+    "question": "收益率曲线倒挂意味着什么？",
+    "templateId": "yield-curve-inversion",
+    "conceptIds": ["yield-curve", "yield-curve-inversion", "federal-funds-rate", "recession", "credit-risk"],
+    "dataRefs": ["processed/macro/rates.json", "processed/prices/spy.daily.json", "processed/prices/tlt.daily.json"],
+    "suggestedView": "causal-lab"
+  },
+  {
+    "id": "demo-profitable-poor-cash-flow",
+    "question": "为什么一家盈利公司可能现金流很差？",
+    "templateId": "earnings-slowdown",
+    "conceptIds": ["earnings", "income-statement", "cash-flow-statement", "free-cash-flow", "working-capital"],
+    "dataRefs": ["processed/companies/aapl.financials.json", "raw/alpha-vantage/fundamentals/AAPL_INCOME_STATEMENT.json", "raw/alpha-vantage/fundamentals/AAPL_CASH_FLOW.json"],
+    "suggestedView": "financial-statement-lab"
+  },
+  {
+    "id": "demo-high-pe",
+    "question": "高 PE 一定代表估值过高吗？",
+    "templateId": "earnings-slowdown",
+    "conceptIds": ["pe-ratio", "equity-valuation", "growth-stock", "earnings", "discount-rate"],
+    "dataRefs": ["processed/companies/aapl.financials.json", "processed/companies/msft.financials.json", "raw/alpha-vantage/fundamentals/AAPL_OVERVIEW.json"],
+    "suggestedView": "market-galaxy"
+  },
+  {
+    "id": "demo-inflation-transmission",
+    "question": "通胀如何在金融系统中传导？",
+    "templateId": "inflation-shock",
+    "conceptIds": ["inflation", "cpi", "monetary-policy", "yield", "discount-rate", "growth-stock"],
+    "dataRefs": ["processed/macro/cpi.json", "processed/macro/rates.json", "processed/prices/qqq.daily.json", "processed/prices/tlt.daily.json"],
+    "suggestedView": "causal-lab"
+  },
+  {
+    "id": "demo-dollar-oil-stress",
+    "question": "美元走强或油价上涨会如何影响市场？",
+    "templateId": "oil-price-rise",
+    "conceptIds": ["dollar-strength", "oil-price", "inflation", "risk-premium", "margin"],
+    "dataRefs": ["processed/prices/uup.daily.json", "processed/prices/uso.daily.json", "processed/macro/cpi.json", "processed/companies/aapl.financials.json"],
+    "suggestedView": "causal-lab"
+  }
+]
