@@ -1,6 +1,7 @@
 export interface DatasetManifest {
   source: string;
   downloadedAt: string;
+  normalizedAt?: string;
   symbols: string[];
   functions: string[];
   macroIndicators?: string[];
@@ -13,7 +14,16 @@ export interface DatasetManifest {
 
 export type LocalDatasetType = "price" | "fundamentals" | "macro" | "knowledge" | "unknown";
 
-export type LocalDatasetStatus = "ready" | "planned" | "missing" | "error" | "unknown";
+export type LocalDatasetStatus =
+  | "ok"
+  | "ready"
+  | "partial"
+  | "demo-derived"
+  | "planned"
+  | "missing"
+  | "failed"
+  | "error"
+  | "unknown";
 
 export interface LocalDatasetRecord {
   id: string;

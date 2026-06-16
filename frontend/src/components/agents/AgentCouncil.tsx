@@ -1,6 +1,7 @@
 import type { AgentInsight, AgentStatus } from "../../types/agent";
 import type { MockAnalysis } from "../../lib/mockAnalysis";
 import { dataRefLabel, percent } from "../../lib/formatters";
+import { DataSourceBadge } from "../shared/DataSourceBadge";
 
 interface AgentCouncilProps {
   agents: AgentInsight[];
@@ -91,10 +92,29 @@ function AgentBrief({ agent, index }: { agent: AgentInsight; index: number }) {
             <li key={item}>{item}</li>
           ))}
         </ul>
-        <em>{dataRefLabel(agent.dataRef)}</em>
+        <div className="agent-data-ref">
+          <em>{dataRefLabel(agent.dataRef)}</em>
+          <DataSourceBadge {...badgeFromDataRef(agent.dataRef)} compact />
+        </div>
       </div>
     </section>
   );
+}
+
+function badgeFromDataRef(dataRef: string) {
+  if (dataRef.startsWith("policy:")) {
+    return { source: "Policy boundary", status: "ready" as const, cleaned: true };
+  }
+  if (dataRef.includes("concepts") || dataRef.includes("knowledge")) {
+    return { source: "Local knowledge", status: "ready" as const, cleaned: true };
+  }
+  if (dataRef.includes("processed/companies")) {
+    return { source: "Company financials", status: "ready" as const, cleaned: true };
+  }
+  if (dataRef.includes("processed/macro") || dataRef.includes("processed/prices")) {
+    return { source: "Local Alpha Vantage", status: "ready" as const, cleaned: true };
+  }
+  return { source: "Local reference", status: "unknown" as const };
 }
 
 function Avatar({ label, index = 0 }: { label: string; index?: number }) {

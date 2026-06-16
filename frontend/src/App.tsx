@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { AgentCouncil } from "./components/agents/AgentCouncil";
 import { CausalLab } from "./components/causal/CausalLab";
+import type { AnalysisProgressState } from "./components/causal/AnalysisProgress";
 import { DataBrowser } from "./components/data-browser/DataBrowser";
 import { MarketGalaxy } from "./components/galaxy/MarketGalaxy";
 import { LearningCards } from "./components/learning/LearningCards";
@@ -20,6 +21,22 @@ import "./styles/globals.css";
 const getQuestionText = (question: string | ExampleQuestion) =>
   typeof question === "string" ? question : question.question;
 
+const analysisStages = [
+  { min: 0, max: 20, label: "问题拆解" },
+  { min: 20, max: 55, label: "多 Agent 分析" },
+  { min: 55, max: 75, label: "因果链生成" },
+  { min: 75, max: 90, label: "学习卡片生成" },
+  { min: 90, max: 100, label: "可视化渲染完成" },
+];
+
+const getAnalysisStage = (percent: number) =>
+  analysisStages.find((stage) => percent >= stage.min && percent <= stage.max)?.label ?? analysisStages[0].label;
+
+const initialAnalysisProgress: AnalysisProgressState = {
+  percent: 100,
+  stage: "已完成",
+};
+
 function App() {
   const [data, setData] = useState<PrototypeData>(fallbackData);
   const [activeDomain, setActiveDomain] = useState<Domain | "all">("all");
@@ -37,7 +54,22 @@ function App() {
   const [analysisStatus, setAnalysisStatus] = useState("本地演示分析已就绪");
   const [analysisError, setAnalysisError] = useState("");
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [analysisProgress, setAnalysisProgress] = useState<AnalysisProgressState>(initialAnalysisProgress);
   const [dynamicTemplate, setDynamicTemplate] = useState<CausalTemplate | null>(null);
+
+  useEffect(() => {
+    if (!isAnalyzing) return undefined;
+
+    const timer = window.setInterval(() => {
+      setAnalysisProgress((previous) => {
+        const increment = previous.percent < 20 ? 5 : previous.percent < 55 ? 4 : previous.percent < 75 ? 3 : 1;
+        const percent = Math.min(92, previous.percent + increment);
+        return { percent, stage: getAnalysisStage(percent) };
+      });
+    }, 650);
+
+    return () => window.clearInterval(timer);
+  }, [isAnalyzing]);
 
   useEffect(() => {
     let isMounted = true;
@@ -75,6 +107,7 @@ function App() {
 
   const runApiAnalysis = (questionText: string, localAnalysis: MockAnalysis) => {
     setIsAnalyzing(true);
+    setAnalysisProgress({ percent: 0, stage: getAnalysisStage(0) });
     setAnalysisStatus("正在请求后端分析");
     setAnalysisError("");
 
@@ -113,6 +146,7 @@ function App() {
         setAnalysisError(message);
       })
       .finally(() => {
+        setAnalysisProgress({ percent: 100, stage: getAnalysisStage(100) });
         setIsAnalyzing(false);
       });
   };
@@ -135,6 +169,8 @@ function App() {
     setAnalysisSourceLabel("本地 fallback");
     setAnalysisStatus(requestApi ? "本地 fallback 已就绪，正在请求后端" : "本地演示分析已就绪");
     setAnalysisError("");
+
+    setAnalysisProgress(requestApi ? { percent: 0, stage: getAnalysisStage(0) } : initialAnalysisProgress);
 
     const conceptId = pickExistingConcept(metadata.conceptIds, sourceData.concepts);
     const templateId = pickExistingTemplate(metadata.templateId, sourceData.causalTemplates);
@@ -174,6 +210,19 @@ function App() {
     if (requestApi) runApiAnalysis(questionText, localAnalysis);
   };
 
+  const handleLearningNextQuestion = (question: string) => {
+    applyQuestionContext(
+      {
+        id: "learning-next",
+        question,
+        ...inferExampleMetadata(question),
+        suggestedView: "causal-lab",
+      },
+      data,
+      true,
+    );
+  };
+
   return (
     <div className="app-shell">
       <Sidebar
@@ -184,14 +233,8 @@ function App() {
       >
         {activeMode === "causal" ? (
           <div className="causal-left-rail">
-            <header className="top-strip causal-current-question">
-              <div>
-                <span>当前问题</span>
-                <strong>{currentQuestion}</strong>
-              </div>
-            </header>
             <QuestionConsole examples={data.exampleQuestions.slice(0, 4)} onAsk={applyQuestionContext} isLoading={isLoading || isAnalyzing} />
-            <LearningCards cards={analysis.learningCards.slice(0, 1)} />
+            <LearningCards cards={analysis.learningCards.slice(0, 1)} onNextQuestion={handleLearningNextQuestion} isLoading={isAnalyzing} />
           </div>
         ) : null}
       </Sidebar>
@@ -216,7 +259,14 @@ function App() {
         ) : activeMode === "causal" ? (
           <div className="causal-page">
             <div className="causal-main-flow">
-              <CausalLab templates={causalTemplates} selectedId={selectedTemplate} />
+              <CausalLab
+                templates={causalTemplates}
+                selectedId={selectedTemplate}
+                currentQuestion={currentQuestion}
+                analysisProgress={analysisProgress}
+                isAnalyzing={isAnalyzing}
+                analysisSourceLabel={analysisSourceLabel}
+              />
               <AgentCouncil
                 agents={data.agents}
                 analysis={analysis}

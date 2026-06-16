@@ -28,3 +28,17 @@ export const dataRefLabel = (value?: string) =>
     .replace("macro/", "宏观数据/")
     .replace("prices/", "价格数据/")
     .replace("companies/", "公司数据/") ?? "本地知识库";
+
+export function formatFinancialAmount(value: number | undefined) {
+  if (value === undefined) return "待生成";
+  const absolute = Math.abs(value);
+  if (absolute >= 1_000_000_000_000) return `${(value / 1_000_000_000_000).toFixed(2)} 万亿美元`;
+  if (absolute >= 1_000_000_000) return `${(value / 1_000_000_000).toFixed(2)} 十亿美元`;
+  if (absolute >= 1_000_000) return `${(value / 1_000_000).toFixed(2)} 百万美元`;
+  return value.toLocaleString("zh-CN");
+}
+
+export function formatFinancialRatio(value: number | undefined) {
+  if (value === undefined) return "待生成";
+  return value.toLocaleString("zh-CN", { style: "percent", maximumFractionDigits: 1 });
+}

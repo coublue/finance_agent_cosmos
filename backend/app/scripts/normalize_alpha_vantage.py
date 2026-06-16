@@ -28,6 +28,7 @@ PRICE_SUFFIXES = {
     "TIME_SERIES_MONTHLY": "monthly",
 }
 FUNDAMENTAL_FUNCTIONS = {"OVERVIEW", "INCOME_STATEMENT", "BALANCE_SHEET", "CASH_FLOW", "EARNINGS"}
+FUNDAMENTAL_FUNCTION_ORDER = ["OVERVIEW", "INCOME_STATEMENT", "BALANCE_SHEET", "CASH_FLOW", "EARNINGS"]
 MACRO_FUNCTIONS = ["CPI", "FEDERAL_FUNDS_RATE", "REAL_GDP", "UNEMPLOYMENT", "NONFARM_PAYROLL", "TREASURY_YIELD"]
 MACRO_OUTPUT_NAMES = {
     "CPI": "cpi",
@@ -87,6 +88,7 @@ def normalize_prices() -> list[dict[str, Any]]:
 def normalize_companies() -> list[dict[str, Any]]:
     grouped: dict[str, dict[str, Any]] = {}
     raw_records: list[dict[str, Any]] = []
+    function_records: dict[str, dict[str, dict[str, Any]]] = {}
     for path in sorted((RAW_ROOT / "fundamentals").glob("*.json")):
         symbol, function = split_symbol_function(path.stem)
         if function not in FUNDAMENTAL_FUNCTIONS:
@@ -100,16 +102,30 @@ def normalize_companies() -> list[dict[str, Any]]:
 
         problem = alpha_vantage_problem(payload)
         if problem:
-            raw_records.append(output_record(path, None, "skipped", problem, symbol=symbol, function=function))
+            record = output_record(path, None, alpha_vantage_problem_status(payload), problem, symbol=symbol, function=function)
+            function_records.setdefault(symbol, {})[function] = record
+            raw_records.append(record)
             continue
 
         grouped.setdefault(symbol, {})[function.lower()] = payload
-        raw_records.append(output_record(path, None, "raw", None, symbol=symbol, function=function))
+        record = output_record(path, None, "raw", None, symbol=symbol, function=function)
+        function_records.setdefault(symbol, {})[function] = record
+        raw_records.append(record)
 
     outputs: list[dict[str, Any]] = []
+    download_records = load_download_status_records()
     for symbol, functions in sorted(grouped.items()):
         overview = functions.get("overview", {})
         output_path = PROCESSED_ROOT / "companies" / f"{symbol.lower()}.financials.json"
+        function_status = build_fundamental_function_status(symbol, function_records.get(symbol, {}), download_records)
+        available_functions = sorted(functions.keys())
+        missing_functions = [
+            item["function"]
+            for item in function_status
+            if item["status"] != "raw"
+        ]
+        output_status = "ok" if not missing_functions else "partial"
+        output_message = fundamentals_message(available_functions, function_status)
         write_json(
             output_path,
             {
@@ -121,7 +137,8 @@ def normalize_companies() -> list[dict[str, Any]]:
                 "balanceSheet": normalize_report_rows(functions.get("balance_sheet", {}).get("annualReports", [])),
                 "cashFlow": normalize_report_rows(functions.get("cash_flow", {}).get("annualReports", [])),
                 "earnings": normalize_report_rows(functions.get("earnings", {}).get("annualEarnings", [])),
-                "rawFunctions": sorted(functions.keys()),
+                "rawFunctions": available_functions,
+                "functionStatus": function_status,
                 "coverage": {
                     "overview": bool(functions.get("overview")),
                     "incomeStatement": bool(functions.get("income_statement", {}).get("annualReports")),
@@ -131,13 +148,12 @@ def normalize_companies() -> list[dict[str, Any]]:
                 },
             },
         )
-        raw_function_names = sorted(key.upper() for key in functions)
         outputs.append(
             output_record(
                 Path(f"data/raw/alpha-vantage/fundamentals/{symbol}_*.json"),
                 output_path,
-                "ok",
-                f"Normalized {len(functions)} fundamentals functions: {', '.join(raw_function_names)}.",
+                output_status,
+                output_message,
                 symbol=symbol,
                 function="FINANCIALS",
                 count=len(functions),
@@ -234,6 +250,71 @@ def alpha_vantage_problem(payload: dict[str, Any]) -> str | None:
         if isinstance(value, str) and value.strip():
             return value
     return None
+
+
+def alpha_vantage_problem_status(payload: dict[str, Any]) -> str:
+    if payload.get("Error Message"):
+        return "error"
+    if payload.get("Note") or payload.get("Information"):
+        return "limited"
+    return "skipped"
+
+
+def load_download_status_records() -> dict[tuple[str | None, str], dict[str, Any]]:
+    payload, error = read_json(DOWNLOAD_STATUS_PATH)
+    if error:
+        return {}
+    records = {}
+    for record in payload.get("records", []):
+        if isinstance(record, dict) and record.get("category") == "fundamentals":
+            records[(record.get("symbol"), record.get("function"))] = record
+    return records
+
+
+def build_fundamental_function_status(
+    symbol: str,
+    raw_records: dict[str, dict[str, Any]],
+    download_records: dict[tuple[str | None, str], dict[str, Any]],
+) -> list[dict[str, Any]]:
+    statuses = []
+    for function in FUNDAMENTAL_FUNCTION_ORDER:
+        raw_record = raw_records.get(function)
+        download_record = download_records.get((symbol, function), {})
+        if raw_record:
+            statuses.append(
+                {
+                    "function": function,
+                    "status": raw_record["status"],
+                    "rawPath": raw_record["rawPath"],
+                    "message": raw_record["message"],
+                }
+            )
+            continue
+        state = download_record.get("state", "planned")
+        statuses.append(
+            {
+                "function": function,
+                "status": state,
+                "rawPath": download_record.get("path") or f"data/raw/alpha-vantage/fundamentals/{symbol}_{function}.json",
+                "message": download_record.get("error") or "Raw file has not been downloaded yet.",
+            }
+        )
+    return statuses
+
+
+def fundamentals_message(available_functions: list[str], function_status: list[dict[str, Any]]) -> str:
+    available = [key.upper() for key in available_functions]
+    unavailable = [
+        f"{item['function']}={item['status']}"
+        for item in function_status
+        if item["status"] != "raw"
+    ]
+    if not unavailable:
+        return f"Normalized {len(available)} fundamentals functions: {', '.join(available)}."
+    return (
+        f"Normalized {len(available)} real Alpha Vantage fundamentals functions: {', '.join(available)}. "
+        f"Incomplete functions: {', '.join(unavailable)}."
+    )
 
 
 def split_symbol_function(stem: str) -> tuple[str, str]:
@@ -341,7 +422,7 @@ def build_dataset_index(prices: list[dict[str, Any]], companies: list[dict[str, 
         item = to_dataset(record, "price")
         by_id[item["id"]] = {**by_id.get(item["id"], {}), **item}
     for record in companies:
-        if record["status"] == "ok":
+        if record["status"] in {"ok", "partial"}:
             item = to_dataset(record, "fundamentals")
             by_id[item["id"]] = {**by_id.get(item["id"], {}), **item}
     for record in macro:
@@ -419,7 +500,7 @@ def to_dataset(record: dict[str, Any], dataset_type: str) -> dict[str, Any]:
         "rawPath": record.get("rawPath"),
         "processedPath": record.get("outputPath"),
         "status": record.get("status"),
-        "cleaned": record.get("status") == "ok" and bool(record.get("outputPath")),
+        "cleaned": record.get("status") in {"ok", "partial"} and bool(record.get("outputPath")),
         "count": record.get("count"),
         "message": record.get("message"),
     }
@@ -458,7 +539,7 @@ def ensure_processed_dirs() -> None:
 
 def read_json(path: Path) -> tuple[dict[str, Any], str | None]:
     try:
-        with path.open("r", encoding="utf-8") as file:
+        with path.open("r", encoding="utf-8-sig") as file:
             payload = json.load(file)
     except FileNotFoundError:
         return {}, f"File not found: {relative(path)}"

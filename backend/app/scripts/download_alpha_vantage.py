@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -54,12 +55,23 @@ def main() -> int:
 
         for symbol, category, output_path, params in targets:
             if output_path.exists() and not args.force:
-                record_status(status, function=function, symbol=symbol, category=category, state="skipped_existing", path=output_path)
+                existing_state, existing_message = classify_existing_file(output_path)
+                record_status(
+                    status,
+                    function=function,
+                    symbol=symbol,
+                    category=category,
+                    state=existing_state,
+                    path=output_path,
+                    error=existing_message,
+                )
                 continue
 
             try:
                 response = client.fetch(function=function, symbol=symbol, **params)
-                write_json(output_path, response.payload)
+                safe_payload = sanitize_payload(response.payload)
+                safe_message = sanitize_text(response.message)
+                write_json(output_path, safe_payload)
                 record_status(
                     status,
                     function=function,
@@ -67,14 +79,15 @@ def main() -> int:
                     category=category,
                     state=response.status,
                     path=output_path,
-                    error=response.message,
+                    error=safe_message,
                     params=response.params,
                 )
                 if response.status != "ok":
-                    append_error_log(function=function, symbol=symbol, category=category, path=output_path, error=response.message)
+                    append_error_log(function=function, symbol=symbol, category=category, path=output_path, error=safe_message)
             except AlphaVantageError as exc:
-                record_status(status, function=function, symbol=symbol, category=category, state="error", path=output_path, error=str(exc))
-                append_error_log(function=function, symbol=symbol, category=category, path=output_path, error=str(exc))
+                safe_error = sanitize_text(str(exc))
+                record_status(status, function=function, symbol=symbol, category=category, state="error", path=output_path, error=safe_error)
+                append_error_log(function=function, symbol=symbol, category=category, path=output_path, error=safe_error)
 
             save_status(status)
             if args.interval > 0:
@@ -164,8 +177,24 @@ def ensure_raw_dirs() -> None:
 def load_status() -> dict[str, Any]:
     if not STATUS_PATH.exists():
         return {"source": "Alpha Vantage", "updatedAt": None, "records": []}
-    with STATUS_PATH.open("r", encoding="utf-8") as file:
+    with STATUS_PATH.open("r", encoding="utf-8-sig") as file:
         return json.load(file)
+
+
+def classify_existing_file(path: Path) -> tuple[str, str | None]:
+    try:
+        with path.open("r", encoding="utf-8-sig") as file:
+            payload = json.load(file)
+    except (OSError, json.JSONDecodeError) as exc:
+        return "error", sanitize_text(str(exc))
+    if not isinstance(payload, dict):
+        return "error", "JSON root is not an object"
+    for key in ("Error Message", "Note", "Information"):
+        value = payload.get(key)
+        if isinstance(value, str) and value.strip():
+            state = "error" if key == "Error Message" else "limited"
+            return state, sanitize_text(value)
+    return "skipped_existing", None
 
 
 def save_status(status: dict[str, Any]) -> None:
@@ -220,6 +249,22 @@ def write_json(path: Path, payload: Any) -> None:
     with path.open("w", encoding="utf-8") as file:
         json.dump(payload, file, ensure_ascii=False, indent=2)
         file.write("\n")
+
+
+def sanitize_payload(payload: Any) -> Any:
+    if isinstance(payload, dict):
+        return {key: sanitize_payload(value) for key, value in payload.items()}
+    if isinstance(payload, list):
+        return [sanitize_payload(value) for value in payload]
+    if isinstance(payload, str):
+        return sanitize_text(payload)
+    return payload
+
+
+def sanitize_text(value: str | None) -> str | None:
+    if value is None:
+        return None
+    return re.sub(r"(API key as )\S+", r"\1[REDACTED]", value)
 
 
 def utc_now() -> str:

@@ -2,9 +2,11 @@ import type { LearningCard } from "../../types/concept";
 
 interface LearningCardsProps {
   cards: LearningCard[];
+  onNextQuestion?: (question: string) => void;
+  isLoading?: boolean;
 }
 
-export function LearningCards({ cards }: LearningCardsProps) {
+export function LearningCards({ cards, onNextQuestion, isLoading = false }: LearningCardsProps) {
   return (
     <section className="side-panel learning-panel" aria-label="学习卡片">
       <div className="compact-heading">
@@ -17,7 +19,9 @@ export function LearningCards({ cards }: LearningCardsProps) {
             <h3>{card.concept}</h3>
             <p>{card.beginnerTake}</p>
             <span>{card.whyItMatters}</span>
-            <button type="button">{card.nextQuestion}</button>
+            <button type="button" onClick={() => onNextQuestion?.(card.nextQuestion)} disabled={isLoading}>
+              {card.nextQuestion}
+            </button>
           </article>
         ))}
       </div>

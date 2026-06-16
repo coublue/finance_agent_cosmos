@@ -1,8 +1,14 @@
 import type { CausalStep, CausalTemplate, Impact } from "../../types/causal";
+import { DataSourceBadge } from "../shared/DataSourceBadge";
+import { AnalysisProgress, type AnalysisProgressState } from "./AnalysisProgress";
 
 interface CausalLabProps {
   templates: CausalTemplate[];
   selectedId: string;
+  currentQuestion: string;
+  analysisProgress: AnalysisProgressState;
+  isAnalyzing: boolean;
+  analysisSourceLabel: string;
 }
 
 const impactText: Record<Impact, string> = {
@@ -17,7 +23,14 @@ const impactTone: Record<Impact, string> = {
   uncertain: "方向取决于增长、流动性、风险偏好等其他条件。",
 };
 
-export function CausalLab({ templates, selectedId }: CausalLabProps) {
+export function CausalLab({
+  templates,
+  selectedId,
+  currentQuestion,
+  analysisProgress,
+  isAnalyzing,
+  analysisSourceLabel,
+}: CausalLabProps) {
   const selected = templates.find((template) => template.id === selectedId) ?? templates[0];
 
   if (!selected) {
@@ -43,7 +56,11 @@ export function CausalLab({ templates, selectedId }: CausalLabProps) {
       </div>
 
       <div className="causal-axis-workspace" aria-label={`${selected.name} 因果递进轴`}>
-        <p className="causal-summary">{selected.summary}</p>
+        <div className="causal-source-strip">
+          <DataSourceBadge source={analysisSourceLabel || "Local knowledge"} compact />
+        </div>
+        <p className="causal-summary">{currentQuestion}</p>
+        <AnalysisProgress progress={analysisProgress} isActive={isAnalyzing} />
         <div className="causal-axis">
           {selected.steps.map((step, index) => (
             <CausalAxisNode key={step.id} step={step} index={index} />

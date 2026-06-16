@@ -1,7 +1,7 @@
 {
   "name": "Finance Agent Cosmos V1 Local Demo Dataset",
   "version": "0.1.0",
-  "generatedAt": "2026-06-15T09:59:16Z",
+  "generatedAt": "2026-06-16T02:17:49Z",
   "mode": "local-demo",
   "usage": "financial education and demo use only",
   "containsSecrets": false,
@@ -39,8 +39,8 @@
     ]
   },
   "alphaVantage": {
-    "downloadedAt": "2026-06-15T09:58:13Z",
-    "normalizedAt": "2026-06-15T11:49:16Z",
+    "downloadedAt": "2026-06-16T02:16:58Z",
+    "normalizedAt": "2026-06-16T02:17:49Z",
     "rawRoot": "data/raw/alpha-vantage",
     "processedRoot": "data/processed",
     "priceSymbols": [
@@ -319,7 +319,7 @@
         "status": "ok",
         "cleaned": true,
         "count": 5,
-        "message": "Local demo fundamentals package generated from AAPL sample structure; not raw Alpha Vantage company data."
+        "message": "Normalized 5 fundamentals functions: BALANCE_SHEET, CASH_FLOW, EARNINGS, INCOME_STATEMENT, OVERVIEW."
       },
       {
         "id": "nvda-fundamentals",
@@ -331,7 +331,7 @@
         "status": "ok",
         "cleaned": true,
         "count": 5,
-        "message": "Local demo fundamentals package generated from AAPL sample structure; not raw Alpha Vantage company data."
+        "message": "Normalized 5 fundamentals functions: BALANCE_SHEET, CASH_FLOW, EARNINGS, INCOME_STATEMENT, OVERVIEW."
       },
       {
         "id": "tsla-fundamentals",
@@ -343,7 +343,7 @@
         "status": "ok",
         "cleaned": true,
         "count": 5,
-        "message": "Local demo fundamentals package generated from AAPL sample structure; not raw Alpha Vantage company data."
+        "message": "Normalized 5 fundamentals functions: BALANCE_SHEET, CASH_FLOW, EARNINGS, INCOME_STATEMENT, OVERVIEW."
       },
       {
         "id": "jpm-fundamentals",
@@ -355,7 +355,7 @@
         "status": "ok",
         "cleaned": true,
         "count": 5,
-        "message": "Local demo fundamentals package generated from AAPL sample structure; not raw Alpha Vantage company data."
+        "message": "Normalized 5 fundamentals functions: BALANCE_SHEET, CASH_FLOW, EARNINGS, INCOME_STATEMENT, OVERVIEW."
       },
       {
         "id": "ko-fundamentals",
@@ -364,10 +364,10 @@
         "type": "fundamentals",
         "rawPath": "data/raw/alpha-vantage/fundamentals/KO_*.json",
         "processedPath": "data/processed/companies/ko.financials.json",
-        "status": "ok",
+        "status": "partial",
         "cleaned": true,
-        "count": 5,
-        "message": "Local demo fundamentals package generated from AAPL sample structure; not raw Alpha Vantage company data."
+        "count": 4,
+        "message": "Normalized 4 real Alpha Vantage fundamentals functions: BALANCE_SHEET, CASH_FLOW, INCOME_STATEMENT, OVERVIEW. Incomplete functions: EARNINGS=limited."
       },
       {
         "id": "xom-fundamentals",
@@ -376,10 +376,10 @@
         "type": "fundamentals",
         "rawPath": "data/raw/alpha-vantage/fundamentals/XOM_*.json",
         "processedPath": "data/processed/companies/xom.financials.json",
-        "status": "ok",
+        "status": "partial",
         "cleaned": true,
-        "count": 5,
-        "message": "Local demo fundamentals package generated from AAPL sample structure; not raw Alpha Vantage company data."
+        "count": 4,
+        "message": "Normalized 4 real Alpha Vantage fundamentals functions: CASH_FLOW, EARNINGS, INCOME_STATEMENT, OVERVIEW. Incomplete functions: BALANCE_SHEET=error."
       },
       {
         "id": "cpi-macro",
@@ -459,9 +459,10 @@
         "ok": 1
       },
       "companies": {
-        "raw": 5,
-        "ok": 7,
-        "demoDerived": 6
+        "raw": 33,
+        "limited": 1,
+        "ok": 5,
+        "partial": 2
       },
       "macro": {
         "ok": 1

@@ -1,6 +1,6 @@
 {
   "source": "Alpha Vantage",
-  "updatedAt": "2026-06-15T09:58:28Z",
+  "updatedAt": "2026-06-16T02:17:38Z",
   "records": [
     {
       "checkedAt": "2026-06-15T00:59:03Z",
@@ -92,6 +92,366 @@
       "params": {
         "function": "EARNINGS",
         "symbol": "AAPL"
+      }
+    },
+    {
+      "checkedAt": "2026-06-16T01:53:24Z",
+      "category": "fundamentals",
+      "symbol": "MSFT",
+      "function": "OVERVIEW",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/fundamentals/MSFT_OVERVIEW.json",
+      "error": null,
+      "params": {
+        "function": "OVERVIEW",
+        "symbol": "MSFT"
+      }
+    },
+    {
+      "checkedAt": "2026-06-16T01:53:46Z",
+      "category": "fundamentals",
+      "symbol": "NVDA",
+      "function": "OVERVIEW",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/fundamentals/NVDA_OVERVIEW.json",
+      "error": null,
+      "params": {
+        "function": "OVERVIEW",
+        "symbol": "NVDA"
+      }
+    },
+    {
+      "checkedAt": "2026-06-16T01:54:09Z",
+      "category": "fundamentals",
+      "symbol": "TSLA",
+      "function": "OVERVIEW",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/fundamentals/TSLA_OVERVIEW.json",
+      "error": null,
+      "params": {
+        "function": "OVERVIEW",
+        "symbol": "TSLA"
+      }
+    },
+    {
+      "checkedAt": "2026-06-16T01:54:30Z",
+      "category": "fundamentals",
+      "symbol": "JPM",
+      "function": "OVERVIEW",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/fundamentals/JPM_OVERVIEW.json",
+      "error": null,
+      "params": {
+        "function": "OVERVIEW",
+        "symbol": "JPM"
+      }
+    },
+    {
+      "checkedAt": "2026-06-16T01:54:55Z",
+      "category": "fundamentals",
+      "symbol": "KO",
+      "function": "OVERVIEW",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/fundamentals/KO_OVERVIEW.json",
+      "error": null,
+      "params": {
+        "function": "OVERVIEW",
+        "symbol": "KO"
+      }
+    },
+    {
+      "checkedAt": "2026-06-16T01:55:21Z",
+      "category": "fundamentals",
+      "symbol": "XOM",
+      "function": "OVERVIEW",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/fundamentals/XOM_OVERVIEW.json",
+      "error": null,
+      "params": {
+        "function": "OVERVIEW",
+        "symbol": "XOM"
+      }
+    },
+    {
+      "checkedAt": "2026-06-16T02:06:31Z",
+      "category": "fundamentals",
+      "symbol": "MSFT",
+      "function": "INCOME_STATEMENT",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/fundamentals/MSFT_INCOME_STATEMENT.json",
+      "error": null,
+      "params": {
+        "function": "INCOME_STATEMENT",
+        "symbol": "MSFT"
+      }
+    },
+    {
+      "checkedAt": "2026-06-16T02:06:56Z",
+      "category": "fundamentals",
+      "symbol": "NVDA",
+      "function": "INCOME_STATEMENT",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/fundamentals/NVDA_INCOME_STATEMENT.json",
+      "error": null,
+      "params": {
+        "function": "INCOME_STATEMENT",
+        "symbol": "NVDA"
+      }
+    },
+    {
+      "checkedAt": "2026-06-16T02:07:11Z",
+      "category": "fundamentals",
+      "symbol": "TSLA",
+      "function": "INCOME_STATEMENT",
+      "state": "skipped_existing",
+      "path": "data/raw/alpha-vantage/fundamentals/TSLA_INCOME_STATEMENT.json",
+      "error": null,
+      "params": {}
+    },
+    {
+      "checkedAt": "2026-06-16T02:07:11Z",
+      "category": "fundamentals",
+      "symbol": "JPM",
+      "function": "INCOME_STATEMENT",
+      "state": "skipped_existing",
+      "path": "data/raw/alpha-vantage/fundamentals/JPM_INCOME_STATEMENT.json",
+      "error": null,
+      "params": {}
+    },
+    {
+      "checkedAt": "2026-06-16T02:07:11Z",
+      "category": "fundamentals",
+      "symbol": "KO",
+      "function": "INCOME_STATEMENT",
+      "state": "skipped_existing",
+      "path": "data/raw/alpha-vantage/fundamentals/KO_INCOME_STATEMENT.json",
+      "error": null,
+      "params": {}
+    },
+    {
+      "checkedAt": "2026-06-16T02:07:17Z",
+      "category": "fundamentals",
+      "symbol": "XOM",
+      "function": "INCOME_STATEMENT",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/fundamentals/XOM_INCOME_STATEMENT.json",
+      "error": null,
+      "params": {
+        "function": "INCOME_STATEMENT",
+        "symbol": "XOM"
+      }
+    },
+    {
+      "checkedAt": "2026-06-16T02:07:32Z",
+      "category": "fundamentals",
+      "symbol": "MSFT",
+      "function": "BALANCE_SHEET",
+      "state": "skipped_existing",
+      "path": "data/raw/alpha-vantage/fundamentals/MSFT_BALANCE_SHEET.json",
+      "error": null,
+      "params": {}
+    },
+    {
+      "checkedAt": "2026-06-16T02:07:32Z",
+      "category": "fundamentals",
+      "symbol": "NVDA",
+      "function": "BALANCE_SHEET",
+      "state": "skipped_existing",
+      "path": "data/raw/alpha-vantage/fundamentals/NVDA_BALANCE_SHEET.json",
+      "error": null,
+      "params": {}
+    },
+    {
+      "checkedAt": "2026-06-16T02:07:32Z",
+      "category": "fundamentals",
+      "symbol": "TSLA",
+      "function": "BALANCE_SHEET",
+      "state": "skipped_existing",
+      "path": "data/raw/alpha-vantage/fundamentals/TSLA_BALANCE_SHEET.json",
+      "error": null,
+      "params": {}
+    },
+    {
+      "checkedAt": "2026-06-16T02:07:32Z",
+      "category": "fundamentals",
+      "symbol": "JPM",
+      "function": "BALANCE_SHEET",
+      "state": "skipped_existing",
+      "path": "data/raw/alpha-vantage/fundamentals/JPM_BALANCE_SHEET.json",
+      "error": null,
+      "params": {}
+    },
+    {
+      "checkedAt": "2026-06-16T02:07:32Z",
+      "category": "fundamentals",
+      "symbol": "KO",
+      "function": "BALANCE_SHEET",
+      "state": "skipped_existing",
+      "path": "data/raw/alpha-vantage/fundamentals/KO_BALANCE_SHEET.json",
+      "error": null,
+      "params": {}
+    },
+    {
+      "checkedAt": "2026-06-16T02:17:23Z",
+      "category": "fundamentals",
+      "symbol": "XOM",
+      "function": "BALANCE_SHEET",
+      "state": "error",
+      "path": "data/raw/alpha-vantage/fundamentals/XOM_BALANCE_SHEET.json",
+      "error": "Alpha Vantage request failed: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)",
+      "params": {}
+    },
+    {
+      "checkedAt": "2026-06-16T02:00:32Z",
+      "category": "fundamentals",
+      "symbol": "MSFT",
+      "function": "CASH_FLOW",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/fundamentals/MSFT_CASH_FLOW.json",
+      "error": null,
+      "params": {
+        "function": "CASH_FLOW",
+        "symbol": "MSFT"
+      }
+    },
+    {
+      "checkedAt": "2026-06-16T02:00:56Z",
+      "category": "fundamentals",
+      "symbol": "NVDA",
+      "function": "CASH_FLOW",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/fundamentals/NVDA_CASH_FLOW.json",
+      "error": null,
+      "params": {
+        "function": "CASH_FLOW",
+        "symbol": "NVDA"
+      }
+    },
+    {
+      "checkedAt": "2026-06-16T02:01:18Z",
+      "category": "fundamentals",
+      "symbol": "TSLA",
+      "function": "CASH_FLOW",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/fundamentals/TSLA_CASH_FLOW.json",
+      "error": null,
+      "params": {
+        "function": "CASH_FLOW",
+        "symbol": "TSLA"
+      }
+    },
+    {
+      "checkedAt": "2026-06-16T02:01:40Z",
+      "category": "fundamentals",
+      "symbol": "JPM",
+      "function": "CASH_FLOW",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/fundamentals/JPM_CASH_FLOW.json",
+      "error": null,
+      "params": {
+        "function": "CASH_FLOW",
+        "symbol": "JPM"
+      }
+    },
+    {
+      "checkedAt": "2026-06-16T02:02:03Z",
+      "category": "fundamentals",
+      "symbol": "KO",
+      "function": "CASH_FLOW",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/fundamentals/KO_CASH_FLOW.json",
+      "error": null,
+      "params": {
+        "function": "CASH_FLOW",
+        "symbol": "KO"
+      }
+    },
+    {
+      "checkedAt": "2026-06-16T02:02:26Z",
+      "category": "fundamentals",
+      "symbol": "XOM",
+      "function": "CASH_FLOW",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/fundamentals/XOM_CASH_FLOW.json",
+      "error": null,
+      "params": {
+        "function": "CASH_FLOW",
+        "symbol": "XOM"
+      }
+    },
+    {
+      "checkedAt": "2026-06-16T02:08:23Z",
+      "category": "fundamentals",
+      "symbol": "MSFT",
+      "function": "EARNINGS",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/fundamentals/MSFT_EARNINGS.json",
+      "error": null,
+      "params": {
+        "function": "EARNINGS",
+        "symbol": "MSFT"
+      }
+    },
+    {
+      "checkedAt": "2026-06-16T02:08:46Z",
+      "category": "fundamentals",
+      "symbol": "NVDA",
+      "function": "EARNINGS",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/fundamentals/NVDA_EARNINGS.json",
+      "error": null,
+      "params": {
+        "function": "EARNINGS",
+        "symbol": "NVDA"
+      }
+    },
+    {
+      "checkedAt": "2026-06-16T02:15:48Z",
+      "category": "fundamentals",
+      "symbol": "TSLA",
+      "function": "EARNINGS",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/fundamentals/TSLA_EARNINGS.json",
+      "error": null,
+      "params": {
+        "function": "EARNINGS",
+        "symbol": "TSLA"
+      }
+    },
+    {
+      "checkedAt": "2026-06-16T02:16:12Z",
+      "category": "fundamentals",
+      "symbol": "JPM",
+      "function": "EARNINGS",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/fundamentals/JPM_EARNINGS.json",
+      "error": null,
+      "params": {
+        "function": "EARNINGS",
+        "symbol": "JPM"
+      }
+    },
+    {
+      "checkedAt": "2026-06-16T02:16:36Z",
+      "category": "fundamentals",
+      "symbol": "KO",
+      "function": "EARNINGS",
+      "state": "error",
+      "path": "data/raw/alpha-vantage/fundamentals/KO_EARNINGS.json",
+      "error": "Alpha Vantage request failed: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)",
+      "params": {}
+    },
+    {
+      "checkedAt": "2026-06-16T02:16:58Z",
+      "category": "fundamentals",
+      "symbol": "XOM",
+      "function": "EARNINGS",
+      "state": "ok",
+      "path": "data/raw/alpha-vantage/fundamentals/XOM_EARNINGS.json",
+      "error": null,
+      "params": {
+        "function": "EARNINGS",
+        "symbol": "XOM"
       }
     }
   ]

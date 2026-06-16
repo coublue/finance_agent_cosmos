@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import type { CompanyFinancials, FinancialReport } from "../../types/financials";
 import type { DatasetManifest, LocalDatasetRecord } from "../../types/marketData";
+import { formatFinancialAmount } from "../../lib/formatters";
+import { DataSourceBadge } from "../shared/DataSourceBadge";
+import { CompanyComparisonPanel } from "./CompanyComparisonPanel";
 
 interface FinancialStatementLabProps {
   manifest: DatasetManifest;
@@ -12,15 +15,24 @@ const fallbackPath = "/processed/companies/aapl.financials.json";
 
 export function FinancialStatementLab({ manifest }: FinancialStatementLabProps) {
   const companyDatasets = useMemo(
-    () => (manifest.datasets ?? []).filter((item) => item.type === "fundamentals" && (item.cleaned || item.status === "ready")),
+    () => (manifest.datasets ?? []).filter((item) => item.type === "fundamentals"),
     [manifest.datasets],
   );
   const [selectedSymbol, setSelectedSymbol] = useState(companyDatasets[0]?.symbol ?? "AAPL");
+  const [comparisonSymbol, setComparisonSymbol] = useState(companyDatasets[1]?.symbol ?? companyDatasets[0]?.symbol ?? "MSFT");
   const [financials, setFinancials] = useState<CompanyFinancials | null>(null);
+  const [comparisonFinancials, setComparisonFinancials] = useState<CompanyFinancials | null>(null);
   const [loadState, setLoadState] = useState<LoadState>("idle");
+  const [comparisonLoadState, setComparisonLoadState] = useState<LoadState>("idle");
   const [error, setError] = useState("");
+  const [comparisonError, setComparisonError] = useState("");
 
   const selectedDataset = companyDatasets.find((item) => item.symbol === selectedSymbol);
+  const comparisonDataset = companyDatasets.find((item) => item.symbol === comparisonSymbol);
+  const comparisonOptions = useMemo(() => {
+    const otherCompanies = companyDatasets.filter((item) => item.symbol !== selectedSymbol);
+    return (otherCompanies.length ? otherCompanies : companyDatasets).map((item) => ({ symbol: item.symbol }));
+  }, [companyDatasets, selectedSymbol]);
 
   useEffect(() => {
     const firstReadySymbol = companyDatasets[0]?.symbol;
@@ -28,6 +40,14 @@ export function FinancialStatementLab({ manifest }: FinancialStatementLabProps) 
       setSelectedSymbol(firstReadySymbol);
     }
   }, [companyDatasets, selectedSymbol]);
+
+  useEffect(() => {
+    if (!companyDatasets.length) return;
+    const fallbackComparison = companyDatasets.find((item) => item.symbol !== selectedSymbol)?.symbol ?? companyDatasets[0]?.symbol;
+    if (fallbackComparison && (!companyDatasets.some((item) => item.symbol === comparisonSymbol) || comparisonSymbol === selectedSymbol)) {
+      setComparisonSymbol(fallbackComparison);
+    }
+  }, [companyDatasets, comparisonSymbol, selectedSymbol]);
 
   useEffect(() => {
     let isMounted = true;
@@ -58,6 +78,43 @@ export function FinancialStatementLab({ manifest }: FinancialStatementLabProps) 
     };
   }, [selectedDataset]);
 
+  useEffect(() => {
+    if (!comparisonDataset) return;
+    let isMounted = true;
+    const path = toPublicPath(comparisonDataset);
+
+    if (!path) {
+      setComparisonFinancials(null);
+      setComparisonLoadState("error");
+      setComparisonError("缺少 processedPath");
+      return;
+    }
+
+    setComparisonLoadState("loading");
+    setComparisonError("");
+
+    fetch(path)
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json() as Promise<CompanyFinancials>;
+      })
+      .then((payload) => {
+        if (!isMounted) return;
+        setComparisonFinancials(payload);
+        setComparisonLoadState("ready");
+      })
+      .catch((loadError) => {
+        if (!isMounted) return;
+        setComparisonFinancials(null);
+        setComparisonLoadState("error");
+        setComparisonError(loadError instanceof Error ? loadError.message : "未知错误");
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [comparisonDataset]);
+
   const profile = financials?.profile;
   const latestIncome = latestReport(financials?.incomeStatement);
   const latestBalance = latestReport(financials?.balanceSheet);
@@ -81,6 +138,7 @@ export function FinancialStatementLab({ manifest }: FinancialStatementLabProps) 
                   onClick={() => setSelectedSymbol(item.symbol)}
                 >
                   {item.symbol}
+                  <DataSourceBadge dataset={item} manifest={manifest} compact />
                 </button>
               ))
             ) : (
@@ -98,7 +156,12 @@ export function FinancialStatementLab({ manifest }: FinancialStatementLabProps) 
       <div className="statement-grid">
         <section className="statement-profile">
           <div>
-            <span className="source-pill">{financials?.source ?? "本地数据"}</span>
+            <DataSourceBadge
+              dataset={selectedDataset}
+              manifest={manifest}
+              source={financials?.source}
+              timestamp={financials?.normalizedAt}
+            />
             <h2>{profile?.name ?? "公司概览待生成"}</h2>
             <p>{profile?.description ?? "当前只发现公司代码，暂未生成业务描述。运行 OVERVIEW 清洗后这里会展示公司简介。"}</p>
           </div>
@@ -166,16 +229,16 @@ export function FinancialStatementLab({ manifest }: FinancialStatementLabProps) 
         )}
       </section>
 
-      <section className="statement-card statement-coverage">
-        <h2>当前本地数据覆盖</h2>
-        <div className="coverage-list">
-          <Coverage label="公司概览 OVERVIEW" ready={Boolean(profile)} />
-          <Coverage label="利润表 INCOME_STATEMENT" ready={Boolean(financials?.incomeStatement?.length)} />
-          <Coverage label="资产负债表 BALANCE_SHEET" ready={Boolean(financials?.balanceSheet?.length)} />
-          <Coverage label="现金流量表 CASH_FLOW" ready={Boolean(financials?.cashFlow?.length)} />
-          <Coverage label="盈利记录 EARNINGS" ready={Boolean(financials?.earnings?.length)} />
-        </div>
-      </section>
+      <CompanyComparisonPanel
+        primaryFinancials={financials}
+        comparisonFinancials={comparisonFinancials}
+        primarySymbol={selectedSymbol}
+        comparisonSymbol={comparisonSymbol}
+        comparisonOptions={comparisonOptions}
+        comparisonLoadState={comparisonLoadState}
+        comparisonError={comparisonError}
+        onComparisonSymbolChange={setComparisonSymbol}
+      />
     </section>
   );
 }
@@ -205,20 +268,11 @@ function toNumber(value: string | number | null | undefined) {
   return Number.isFinite(parsed) ? parsed : undefined;
 }
 
-function formatMoney(value: number | undefined) {
-  if (value === undefined) return "待生成";
-  const absolute = Math.abs(value);
-  if (absolute >= 1_000_000_000_000) return `${(value / 1_000_000_000_000).toFixed(2)} 万亿美元`;
-  if (absolute >= 1_000_000_000) return `${(value / 1_000_000_000).toFixed(2)} 十亿美元`;
-  if (absolute >= 1_000_000) return `${(value / 1_000_000).toFixed(2)} 百万美元`;
-  return value.toLocaleString("zh-CN");
-}
-
 function Metric({ label, value, helper }: { label: string; value: number | undefined; helper: string }) {
   return (
     <article className={value === undefined ? "statement-metric empty" : "statement-metric"}>
       <span>{label}</span>
-      <strong>{formatMoney(value)}</strong>
+      <strong>{formatFinancialAmount(value)}</strong>
       <p>{value === undefined ? "当前本地文件还没有这个字段。" : helper}</p>
     </article>
   );
@@ -239,15 +293,6 @@ function FlowStep({ title, body }: { title: string; body: string }) {
       <strong>{title}</strong>
       <p>{body}</p>
     </article>
-  );
-}
-
-function Coverage({ label, ready }: { label: string; ready: boolean }) {
-  return (
-    <div className="coverage-row">
-      <span>{label}</span>
-      <strong className={ready ? "ready" : "planned"}>{ready ? "已读取" : "待生成"}</strong>
-    </div>
   );
 }
 

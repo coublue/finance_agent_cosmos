@@ -263,6 +263,7 @@ const normalizeManifest = (value: RawManifest | DatasetManifest): DatasetManifes
       raw.alphaVantage?.normalizedAt ||
       raw.generatedAt ||
       "尚未下载",
+    normalizedAt: direct.normalizedAt || raw.alphaVantage?.normalizedAt || undefined,
     symbols: direct.symbols?.length ? direct.symbols : alphaSymbols.length ? alphaSymbols : symbolsFromDatasets,
     functions: direct.functions?.length ? direct.functions : alphaFunctions.length ? alphaFunctions : functionsFromDatasets,
     macroIndicators: direct.macroIndicators || raw.alphaVantage?.macroIndicators || [],
@@ -309,8 +310,18 @@ const normalizeDatasetType = (type: string): LocalDatasetType => {
 };
 
 const normalizeStatus = (status: string): LocalDatasetStatus => {
-  if (status === "ok") return "ready";
-  if (status === "ready" || status === "planned" || status === "missing" || status === "error") return status;
+  if (
+    status === "ok" ||
+    status === "ready" ||
+    status === "partial" ||
+    status === "demo-derived" ||
+    status === "planned" ||
+    status === "missing" ||
+    status === "failed" ||
+    status === "error"
+  ) {
+    return status;
+  }
   return "unknown";
 };
 

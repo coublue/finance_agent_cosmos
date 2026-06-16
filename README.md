@@ -1,6 +1,6 @@
 # Finance Agent Cosmos
 
-Finance Agent Cosmos 是一个金融学习与可视化演示项目。第一阶段 V1 已完成知识星图、因果实验室、Agent 委员会、财务实验室、本地数据浏览和 DeepSeek/fallback 分析链路。
+Finance Agent Cosmos 是一个金融学习与可视化演示项目。V2 已完成知识星图、因果实验室、Agent 委员会、财务实验室、本地数据浏览、DeepSeek/fallback 分析链路、学习卡片继续提问、财务轻量对比和真实 Alpha Vantage 公司财报补齐。
 
 本项目仅用于金融教育、学习和本地演示，不提供投资、法律、税务、交易、买入、卖出或持有建议。
 
@@ -37,6 +37,8 @@ finance_agent_cosmos/
 ├─ docs/                            # 中文项目文档
 │  ├─ FINANCE_AGENT_COSMOS_V1_HANDOFF.md  # V1 开发交接手册
 │  ├─ FINANCE_AGENT_COSMOS_V1_PLAN.md     # V1 原始开发计划
+│  ├─ FINANCE_AGENT_COSMOS_V2_HANDOFF.md  # V2 开发交接手册
+│  ├─ FINANCE_AGENT_COSMOS_V2_PLAN.md     # V2 开发计划
 │  └─ data/                       # 数据来源与本地数据集说明
 ├─ frontend/                        # Vite React 前端
 │  ├─ src/
@@ -61,7 +63,7 @@ finance_agent_cosmos/
 
 ### 因果实验室
 
-因果实验室围绕当前问题展示变量传导路径。左侧栏包含当前问题、问题控制台和一张学习卡片；右侧是因果递进轴和 Agent 委员会分析流程。
+因果实验室围绕当前问题展示变量传导路径。左侧栏包含问题控制台和一张学习卡片；右侧是因果递进轴和 Agent 委员会分析流程。因果实验室卡片内会显示当前问题和阶段式百分比进度，学习卡片中的下一个问题可以点击并触发新分析。
 
 ### Agent 委员会
 
@@ -72,10 +74,18 @@ finance_agent_cosmos/
 ```
 
 后端可调用 DeepSeek 生成结构化分析。如果 DeepSeek 未配置或调用失败，系统会返回本地 fallback，保证演示不中断。
+Agent 数据引用旁会显示轻量数据来源徽章。
 
 ### 财务实验室
 
-展示公司概览、利润表/现金流/资产负债表关键指标、趋势折线图、财务风险提示和本地数据覆盖状态。当前可切换 AAPL 以及一组本地 demo 公司财务包。
+展示公司概览、利润表/现金流/资产负债表关键指标、趋势折线图、财务风险提示、数据来源徽章和轻量公司对比。当前可切换 AAPL、MSFT、NVDA、TSLA、JPM、KO、XOM。
+
+V2 数据状态：
+
+- `AAPL / MSFT / NVDA / TSLA / JPM` 使用完整真实 Alpha Vantage 公司财报数据。
+- `KO` 为 partial，`EARNINGS` 因 Alpha Vantage 日额度限制未补齐。
+- `XOM` 为 partial，`BALANCE_SHEET` 因请求错误未补齐。
+- UI 会通过数据来源徽章标识 `ok / partial / planned / fallback` 等状态。
 
 ### 本地数据
 
@@ -161,6 +171,7 @@ backend\.venv\Scripts\python backend\app\scripts\normalize_alpha_vantage.py
 - `data/ALPHA_VANTAGE_DATA_PACKAGE.md`
 - `docs/data/alpha-vantage-local-dataset.md`
 - `docs/data/data-sources.md`
+- `docs/FINANCE_AGENT_COSMOS_V2_HANDOFF.md`
 
 ## 构建与检查
 
@@ -223,5 +234,6 @@ E:\Git\cmd\git.exe ls-files
 ## 已知说明
 
 - 当前额外公司财务包用于本地演示，部分由 AAPL 样例结构派生，不代表真实公司原始财报。
-- 如果需要生产级数据，应重新使用 Alpha Vantage 原始接口下载并规范化每家公司数据。
+- V2 已将大部分额外公司财务包替换为真实 Alpha Vantage 原始数据；`KO` 和 `XOM` 仍有 partial 项，详见 V2 交接手册。
+- 如果需要生产级数据，应重新使用 Alpha Vantage、SEC EDGAR 或其他权威数据源下载并规范化每家公司数据。
 - DeepSeek 调用失败不会中断 UI，系统会自动使用 fallback 分析结果。
