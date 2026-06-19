@@ -91,6 +91,38 @@ V2 数据状态：
 
 展示 manifest 摘要、数据包可用性、SPY 价格预览、CPI 宏观数据摘要和加载提示。
 
+## 界面预览
+
+### 金融概念关系图
+
+知识星图按宏观经济、股票与估值、债券与利率、财务报表、风险管理和市场事件组织金融概念。用户可以切换领域、查看节点关系，并从概念进入相关问题。
+
+![Finance Agent Cosmos 知识星图](./docs/images/v2-knowledge-galaxy.png)
+
+### 因果实验室与 Agent 工作流
+
+因果实验室围绕当前问题展示变量传导路径，并用阶段式百分比进度呈现分析过程。Agent 委员会从宏观、股票和风险等视角给出结构化解释，学习卡片可继续触发下一个问题。
+
+![Finance Agent Cosmos 因果实验室](./docs/images/v2-causal-lab.png)
+
+### 财务报表实验室
+
+财务实验室连接利润表、现金流量表和资产负债表，展示公司概览、核心指标、教育型风险信号以及真实 Alpha Vantage 数据的完整或 partial 状态。
+
+![Finance Agent Cosmos 财务实验室概览](./docs/images/v2-financial-overview.png)
+
+### 公司财务结构对比
+
+轻量对比视图用于观察两家公司在收入、利润、经营现金流、毛利率和资本结构上的差异。该功能只用于学习财务结构，不构成投资建议。
+
+![Finance Agent Cosmos 公司财务结构对比](./docs/images/v2-financial-comparison.png)
+
+### 本地数据包浏览
+
+本地数据页面汇总 manifest、可用数据集和清洗状态，并提供 SPY 日线与 CPI 宏观序列预览。应用运行时坚持本地数据优先，减少对实时外部 API 的依赖。
+
+![Finance Agent Cosmos 本地数据浏览](./docs/images/v2-local-data.png)
+
 ## 环境变量
 
 复制模板：
